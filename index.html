@@ -1,963 +1,201 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en" data-lang="en">
 <head>
 <meta charset="utf-8">
+<title>Joni Lin</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joni Lin 林君如｜Portfolio</title>
-<meta name="description" content="Joni Lin（林君如）：6 年市场与增长经验，Innova Market Insights 中国区市场负责人，用 AI 搭建工作流程，独立开发了付费产品“阅读档案馆”。">
-<style>
-:root{
-  --bg:#edf0f5;--ink:#16171c;--sub:#5d6070;--line:rgba(22,23,28,.12);
-  --cobalt:#2d4bff;--sun:#ffd84a;--pink:#ffc4d3;--sky:#d4e4ff;--white:#fff;--mint:#1fbf75;
-  --sans:"Helvetica Neue","PingFang SC","Segoe UI","Microsoft YaHei",Arial,sans-serif;
-  --serif:var(--sans);
-  --gap:14px;--r:28px;--ease:cubic-bezier(.7,0,.2,1);--out:cubic-bezier(.2,.8,.2,1);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow:hidden}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img{display:block;max-width:100%}
-ul{list-style:none}
-::selection{background:var(--cobalt);color:#fff}
-:focus{outline:none}:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
-.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
-.cn:empty{display:none}
-
-/* ───────── 首页卡片 ───────── */
-.board{height:100vh;height:100svh;padding:var(--gap);display:grid;gap:var(--gap);
-  grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) minmax(0,.92fr) minmax(0,1.05fr);grid-template-rows:1fr 1fr 1fr;
-  grid-template-areas:"intro intro photo stat" "intro intro photo why" "work work exp cont"}
-.tile{min-width:0;position:relative;border-radius:var(--r);padding:clamp(18px,1.9vw,30px);overflow:hidden;background:var(--white);
-  display:flex;flex-direction:column;justify-content:space-between;
-  opacity:0;transform:translateY(18px) scale(.985);transition:transform .5s var(--out),box-shadow .5s var(--out)}
-.ready .tile{animation:rise .9s var(--out) forwards;animation-delay:calc(var(--i) * 70ms)}
-@keyframes rise{to{opacity:1;transform:none}}
-.tile.go{cursor:pointer}
-.tile.go:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(30,40,90,.28)}
-.lab{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.lab .n{font-family:var(--serif);font-style:italic;font-size:17px;letter-spacing:0;text-transform:none}
-.plus{width:42px;height:42px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;flex:none;transition:transform .5s var(--out)}
-.plus::before{content:"";width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 1.4px no-repeat,linear-gradient(currentColor,currentColor) center/1.4px 100% no-repeat}
-.tile.go:hover .plus{transform:rotate(90deg)}
-.t-title{font-size:clamp(30px,3vw,50px);line-height:1;letter-spacing:-.04em;font-weight:500}
-.t-sub{margin-top:8px;font-size:13px;letter-spacing:.2em;opacity:.7}
-
-/* 简介卡 */
-.intro{grid-area:intro;--i:0;--mx:70%;--my:20%;isolation:isolate}
-.intro::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(520px circle at var(--mx) var(--my),rgba(45,75,255,.09),transparent 60%),radial-gradient(380px circle at 92% 108%,rgba(255,196,211,.45),transparent 70%)}
-.intro .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub)}
-.mono{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:16px;letter-spacing:0;text-transform:none}
-.right{display:flex;align-items:center;gap:10px}
-.status{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);padding:6px 13px;border-radius:99px;background:var(--bg)}
-.status i{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 rgba(31,191,117,.5);animation:ping 2s infinite}
-@keyframes ping{to{box-shadow:0 0 0 9px rgba(31,191,117,0)}}
-.lang{border:1px solid var(--line);border-radius:99px;padding:6px 15px;font-size:12px;letter-spacing:.1em;transition:.25s}
-.lang:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.intro h1{font-weight:500;font-size:clamp(60px,7.6vw,132px);line-height:.86;letter-spacing:-.06em;margin-left:-.04em}
-.intro h1 .it{font-weight:300;letter-spacing:-.03em;color:var(--cobalt);font-size:1.08em}
-.intro h1 small{display:inline-block;margin-left:.5em;font-family:var(--sans);font-size:.13em;font-weight:400;letter-spacing:.45em;color:var(--sub);vertical-align:.6em}
-.role{display:flex;align-items:baseline;gap:.45em;margin-top:clamp(18px,2.6vh,30px);font-size:clamp(20px,1.85vw,30px);letter-spacing:-.01em;line-height:1.3}
-.slot{position:relative;display:inline-block;overflow:hidden;height:1.3em;vertical-align:bottom;color:var(--cobalt)}
-.slot b{display:inline-block;font-weight:500;transition:transform .5s var(--ease),opacity .5s}
-.slot b.out{transform:translateY(-110%);opacity:0}
-.slot b.pre{transform:translateY(110%);opacity:0;transition:none}
-.bio{margin-top:12px;font-size:15px;color:var(--sub);max-width:34em}
-.facts3{display:grid;grid-template-columns:repeat(3,auto) 1fr;align-items:end;border-top:1px solid var(--line);padding-top:16px}
-.facts3>div:not(.hint){padding-right:clamp(16px,2.4vw,40px);margin-right:clamp(16px,2.4vw,40px);border-right:1px solid var(--line)}
-.facts3>div:nth-child(3){border-right:0}
-.facts3 b{display:block;font-weight:500;font-size:clamp(22px,2vw,32px);line-height:1;letter-spacing:-.03em}
-.facts3 b .it{font-size:.85em;color:var(--cobalt);margin-left:3px;font-weight:400}
-.facts3>div>span{display:block;margin-top:6px;font-size:12px;color:var(--sub);line-height:1.4}
-.hint{justify-self:end;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);letter-spacing:.06em;white-space:nowrap}
-.hint em{font-style:normal;display:inline-block;animation:nudge 1.6s var(--out) infinite}
-@keyframes nudge{50%{transform:translate(3px,3px)}}
-
-/* 照片卡 */
-.photo{grid-area:photo;--i:1;padding:0;justify-content:flex-end;
-  background:radial-gradient(ellipse 70% 55% at 50% 38%,#fdfdff 0%,#eef2f9 45%,#dbe3f1 100%)}
-.photo::after{content:"";position:absolute;left:8%;right:8%;bottom:-6%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,75,120,.22),transparent);z-index:0}
-.photo img{position:absolute;z-index:1;left:50%;bottom:0;height:88%;width:auto;max-width:none;transform:translateX(-50%);transition:transform .8s var(--out);
-  -webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
-.photo:hover img{transform:translateX(-50%) scale(1.03)}
-.photo .lab{position:absolute;z-index:2;top:clamp(18px,1.9vw,30px);left:clamp(18px,1.9vw,30px);right:clamp(18px,1.9vw,30px)}
-.photo .tag{position:absolute;z-index:2;left:clamp(18px,1.9vw,30px);bottom:clamp(18px,1.9vw,30px);padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;font-weight:500}
-
-/* 数字卡 */
-.stat{grid-area:stat;--i:2;background:var(--sky);cursor:pointer}
-.stat .big{font-weight:500;font-size:clamp(40px,4.2vw,70px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat .big small{font-size:.45em;letter-spacing:0;margin-left:2px}
-.stat .cap{margin-top:8px;font-size:13px;line-height:1.5;min-height:3em;color:#2b3350}
-.dots{display:flex;gap:5px}
-.dots i{width:14px;height:3px;border-radius:2px;background:rgba(22,23,28,.18);overflow:hidden;position:relative}
-.dots i.on::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;animation:fill 4s linear forwards}
-.dots i.done{background:var(--ink)}
-@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
-/* 其他卡 */
-.why{grid-area:why;--i:3;background:var(--sun)}
-.work{grid-area:work;--i:4;background:var(--cobalt);color:#fff}
-.work .list{display:flex;flex-direction:column;gap:2px;font-size:13.5px;opacity:.85}
-.work .list b{font-weight:500;margin-right:8px;opacity:.6;font-family:var(--serif);font-style:italic;font-size:15px}
-.work .peek{position:absolute;right:10%;top:58%;width:min(40%,340px);height:auto;border-radius:10px;transform:translateY(-46%) rotate(5deg);box-shadow:0 24px 50px -10px rgba(0,0,40,.45);transition:transform .7s var(--out)}
-.work:hover .peek{transform:translateY(-54%) rotate(1deg) scale(1.04)}
-.work .txt{position:relative;z-index:1}
-.exp{grid-area:exp;--i:5}
-.exp .yrs{font-weight:500;font-size:clamp(40px,4vw,66px);line-height:.9;letter-spacing:-.05em}
-.exp .yrs .it{font-size:.62em;letter-spacing:0;color:var(--cobalt)}
-.exp .co{font-size:12.5px;color:var(--sub);margin-top:6px}
-.cont{grid-area:cont;--i:6;background:var(--pink)}
-.cont .mail{font-size:12.5px;opacity:.75;word-break:break-all}
-
-/* ───────── 展开层 ───────── */
-.sheet{position:fixed;z-index:20;display:none;overflow:hidden;border-radius:var(--r)}
-.sheet.open{display:block}
-.sheet .x{position:absolute;top:22px;right:22px;z-index:3;width:50px;height:50px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;opacity:0;transition:opacity .3s,transform .5s var(--out)}
-.sheet .x::before{content:"";width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 1.4px no-repeat,linear-gradient(currentColor,currentColor) center/1.4px 100% no-repeat;transform:rotate(45deg)}
-.sheet .x:hover{transform:rotate(90deg)}
-.sheet .x:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(45,75,255,.18)}
-.sheet.show .x{opacity:1}
-.scroller{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(26px,4vw,64px) clamp(22px,5vw,88px) 80px}
-.st{opacity:0;transform:translateY(16px);transition:opacity .6s var(--out),transform .6s var(--out)}
-.sheet.show .st{opacity:1;transform:none;transition-delay:calc(var(--d,0) * 70ms + 60ms)}
-.panels{display:none}
-.ph{display:flex;align-items:baseline;gap:14px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
-.ph .n{font-family:var(--serif);font-style:italic;font-size:20px;letter-spacing:0;text-transform:none}
-.ph-title{font-weight:500;font-size:clamp(46px,6.4vw,104px);line-height:.95;letter-spacing:-.05em;margin-top:14px}
-.ph-title .it{font-weight:300;letter-spacing:-.025em}
-.ph-sub{margin-top:16px;font-size:16px;max-width:38em;opacity:.8}
-.sheet.work{color:#fff}
-
-/* 00 关于我 */
-.ab{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(30px,6vw,110px);margin-top:clamp(30px,5vh,56px);align-items:start}
-.ab-side{position:sticky;top:0}
-.ab-pic{border-radius:22px;overflow:hidden;aspect-ratio:4/5;position:relative;background:radial-gradient(ellipse 70% 55% at 50% 38%,#fff 0%,#e9eef7 55%,#d6dfef 100%)}
-.ab-pic img{position:absolute;left:50%;bottom:0;height:92%;width:auto;max-width:none;transform:translateX(-50%)}
-.ab-side dl{margin-top:20px;font-size:13.5px}
-.ab-side dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
-.ab-side dt{color:var(--sub)}
-.ab-side dd{text-align:right;font-weight:500}
-.story p{font-size:clamp(17px,1.45vw,21px);line-height:1.75;letter-spacing:-.005em;margin-bottom:1.1em;color:#2a2c34}
-.story p:first-child{font-size:clamp(22px,2.1vw,32px);line-height:1.45;color:var(--ink);font-weight:500;letter-spacing:-.015em}
-.story p mark{background:linear-gradient(transparent 62%,var(--sky) 62%);color:inherit}
-.how{margin-top:clamp(36px,5vh,56px)}
-.how h4,.life h4{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin-bottom:14px}
-.how ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.how li{background:#fff;border-radius:18px;padding:20px 22px}
-.how li b{display:block;font-weight:600;font-size:16px}
-.how li b i{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--cobalt);margin-right:8px;font-size:19px}
-.how li span{display:block;margin-top:6px;font-size:13.5px;color:var(--sub);line-height:1.6}
-.life{margin-top:clamp(30px,4vh,44px)}
-.life p{font-size:15px;color:#3c3e48}
-.life a{color:var(--cobalt);border-bottom:1px solid currentColor}
-
-/* 01 优势卡片堆 */
-.wy{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:clamp(24px,5vw,90px);margin-top:clamp(30px,5vh,56px);align-items:start}
-.wy-n{font-weight:500;font-size:clamp(110px,15vw,240px);line-height:.8;letter-spacing:-.07em;font-variant-numeric:tabular-nums}
-.wy-k{margin-top:22px;font-size:13px;letter-spacing:.06em;opacity:.7;max-width:16em}
-.deck{position:relative;cursor:pointer;transition:height .5s var(--out)}
-.card{position:absolute;inset:0 0 auto 0;background:#fff;border-radius:22px;padding:clamp(24px,2.8vw,40px);
-  transition:transform .7s var(--ease),opacity .5s;transform-origin:50% 0}
-.card .kk{font-size:11.5px;letter-spacing:.18em;color:var(--cobalt);font-weight:500}
-.card h3{margin-top:10px;font-weight:500;font-size:clamp(22px,2vw,31px);line-height:1.28;letter-spacing:-.02em}
-.card p{margin-top:14px;font-size:15.5px;color:#3c3e48}
-.card ul{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
-.card li{position:relative;padding-left:18px;font-size:13.5px;color:var(--sub);margin-top:6px}
-.card li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--cobalt)}
-.card li b{color:var(--ink);font-weight:600}
-.card[data-pos="0"]{z-index:5;transform:none}
-.card[data-pos="1"]{z-index:4;transform:translateY(16px) scale(.95);opacity:.75}
-.card[data-pos="2"]{z-index:3;transform:translateY(30px) scale(.9);opacity:.45}
-.card[data-pos="3"]{z-index:2;transform:translateY(42px) scale(.85);opacity:.2}
-.card[data-pos="4"]{z-index:1;transform:translateY(52px) scale(.8);opacity:0}
-.card[data-pos="-1"]{z-index:6;transform:translate(-30%,-40px) rotate(-8deg);opacity:0;pointer-events:none}
-.ctl{display:flex;align-items:center;gap:14px;margin-top:72px}
-.ctl .bars{display:flex;gap:6px;flex:1}
-.ctl .bars i{height:3px;flex:1;max-width:56px;border-radius:2px;background:rgba(22,23,28,.18);transition:background .4s;cursor:pointer}
-.ctl .bars i.on{background:var(--ink)}
-.rb{width:52px;height:52px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-size:18px;transition:.25s}
-.rb:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.ctl small{font-size:12px;letter-spacing:.1em;opacity:.6}
-
-/* 02 作品 */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(26px,4vh,44px)}
-.tabs button{padding:10px 20px;border-radius:99px;border:1px solid rgba(255,255,255,.4);font-size:14px;transition:.25s}
-.tabs button:hover{border-color:#fff}
-.tabs button.on{background:#fff;color:var(--cobalt);border-color:#fff}
-.wk{position:relative;margin-top:clamp(26px,4vh,44px)}
-.wp{display:none;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:start}
-.wp.on{display:grid;animation:swap .6s var(--out)}
-@keyframes swap{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-.wp h3{font-weight:500;font-size:clamp(32px,3.4vw,54px);line-height:1;letter-spacing:-.04em}
-.wp .cnm{margin-top:10px;font-size:13px;letter-spacing:.3em;opacity:.7}
-.wp .lede{margin-top:18px;font-size:17px;line-height:1.6}
-.cs{margin-top:22px;border-top:1px solid rgba(255,255,255,.25)}
-.cs div{display:grid;grid-template-columns:5.5em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.18)}
-.cs dt{font-size:12px;letter-spacing:.16em;opacity:.65;padding-top:3px;text-transform:uppercase}
-.cs dd{font-size:14.5px;line-height:1.7;opacity:.92}
-.cs dd b{font-weight:600;opacity:1}
-.nums{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px}
-.nums b{display:block;font-weight:500;font-size:clamp(28px,2.6vw,42px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.nums span{display:block;margin-top:6px;font-size:12px;letter-spacing:.08em;opacity:.7}
-.out{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:11px 20px;border-radius:99px;background:#fff;color:var(--cobalt);font-size:14px;font-weight:500;transition:.25s}
-.out:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,40,.25)}
-.out i{font-style:normal}
-.vis{position:sticky;top:0}
-.tap{margin-top:12px;font-size:12px;letter-spacing:.1em;opacity:.65;text-align:right}
-.rules{background:#fff;color:var(--ink);border-radius:22px;padding:8px clamp(18px,2.4vw,32px)}
-.rules .rh{display:flex;justify-content:space-between;padding:16px 0 12px;font-size:11.5px;letter-spacing:.16em;color:var(--sub);border-bottom:1px solid var(--ink)}
-.rule{border-bottom:1px solid var(--line)}
-.rule:last-child{border-bottom:0}
-.rule button{width:100%;display:grid;grid-template-columns:36px 1fr 24px;align-items:center;padding:16px 0;text-align:left;font-size:16px;font-weight:500}
-.rule button i{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--cobalt)}
-.rule button span:last-child{font-size:20px;font-weight:300;transition:transform .4s var(--out);justify-self:end}
-.rule.on button span:last-child{transform:rotate(45deg)}
-.rule .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--out)}
-.rule.on .ans{grid-template-rows:1fr}
-.rule .ans p{overflow:hidden;padding-left:36px;font-size:14px;color:var(--sub)}
-.rule.on .ans p{padding-bottom:16px}
-.mx{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:clamp(20px,2.6vw,36px)}
-.mx .cap{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;opacity:.8;margin-bottom:22px}
-.g75{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1.2vw,16px)}
-.g75 i{aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.4);transition:background .4s,border-color .4s,transform .4s var(--out)}
-.g75 i.on{background:#fff;border-color:#fff;transform:scale(.62)}
-.mx .row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:13px}
-.mx .again{padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.55);font-size:13px;white-space:nowrap;transition:.25s}
-.mx .again:hover{background:#fff;color:var(--cobalt)}
-.minis{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.mini{background:#fff;color:var(--ink);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:transform .4s var(--out)}
-.mini:hover{transform:translateY(-4px)}
-.mini small{font-size:11.5px;letter-spacing:.16em;color:var(--cobalt)}
-.mini h4{font-size:18px;font-weight:600;line-height:1.35}
-.mini p{font-size:13.5px;color:var(--sub)}
-.mini a{margin-top:auto;padding-top:6px;font-size:13px;font-weight:500;color:var(--cobalt)}
-
-/* 03 经历 */
-.xp{margin-top:clamp(30px,5vh,56px);border-top:1px solid var(--ink)}
-.xr{border-bottom:1px solid var(--line)}
-.xr>button{width:100%;display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2.2fr) minmax(0,1.6fr) 44px;gap:20px;align-items:center;padding:24px 0;text-align:left}
-.xr .yr{font-family:var(--serif);font-size:clamp(20px,1.8vw,26px);font-variant-numeric:lining-nums}
-.xr .co{color:var(--ink);font-weight:500;font-size:clamp(19px,1.8vw,26px);letter-spacing:-.02em;line-height:1.25}
-.xr .ro{font-size:14px;color:var(--sub)}
-.xr .pl{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;transition:transform .5s var(--out),background .3s}
-.xr .pl::before{content:"";width:13px;height:13px;background:linear-gradient(currentColor,currentColor) center/100% 1.4px no-repeat,linear-gradient(currentColor,currentColor) center/1.4px 100% no-repeat}
-.xr>button:hover .pl{background:var(--sky)}
-.xr.on .pl{transform:rotate(45deg);background:var(--cobalt);color:#fff}
-.xb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--out)}
-.xr.on .xb{grid-template-rows:1fr}
-.xb>div{overflow:hidden}
-.xb .in{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3.8fr) 44px;gap:20px;padding-bottom:30px}
-.xb .ctx{grid-column:2;font-size:14px;color:var(--sub);margin-bottom:12px}
-.xb .grp{grid-column:2;display:grid;grid-template-columns:7em 1fr;gap:4px 18px;padding:12px 0;border-top:1px dashed var(--line)}
-.xb .grp>em{font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--cobalt);font-weight:500;padding-top:3px}
-.xb li{position:relative;padding-left:16px;margin-bottom:6px;font-size:15px;color:#33353f}
-.xb li::before{content:"";position:absolute;left:0;top:.85em;width:7px;height:1px;background:var(--cobalt)}
-.xb li b{font-weight:600;color:var(--ink)}
-.kit{margin-top:clamp(40px,6vh,64px)}
-.kit h4{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin-bottom:16px}
-.kit .grp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.kit .grp span{padding:7px 14px;border-radius:99px;background:var(--bg);font-size:13.5px;transition:.25s}
-.kit .grp span:hover{background:var(--sky)}
-.kit .grp em{font-style:normal;font-size:12px;letter-spacing:.12em;color:var(--cobalt);padding:7px 6px 7px 0;min-width:7.5em}
-
-/* 04 联系 */
-.cx{min-height:calc(100% - 20px);display:flex;flex-direction:column}
-.cx h2{font-weight:500;font-size:clamp(56px,9.6vw,168px);line-height:.9;letter-spacing:-.06em;margin-top:clamp(30px,8vh,90px)}
-.cx h2 .it{font-weight:300;letter-spacing:-.03em}
-.cx .cn2{margin-top:18px;font-size:17px;letter-spacing:.06em;opacity:.75}
-.look{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:13.5px}
-.look span{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.55)}
-.look em{font-style:normal;padding:6px 6px 6px 0;opacity:.7;letter-spacing:.06em}
-.copy{display:inline-flex;align-items:center;gap:16px;margin-top:clamp(28px,5vh,56px);padding:16px 18px 16px 26px;border-radius:99px;background:#fff;font-size:clamp(17px,1.7vw,24px);align-self:flex-start;transition:.3s var(--out)}
-.copy:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(120,20,60,.35)}
-.copy em{font-style:normal;font-size:12.5px;letter-spacing:.08em;padding:8px 14px;border-radius:99px;background:var(--ink);color:#fff;transition:.3s}
-.copy.ok em{background:var(--cobalt)}
-.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.lk a{padding:10px 18px;border-radius:99px;border:1px solid rgba(22,23,28,.3);font-size:14px;transition:.25s}
-.lk a:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.cx .fine{margin-top:auto;padding-top:50px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;letter-spacing:.08em;opacity:.65}
-
-/* ───────── 窄屏 ───────── */
-@media (max-width:1180px) and (min-width:901px){
-  .status span{display:none}
-  .status{padding:9px}
-  .facts3{grid-template-columns:repeat(3,auto)}
-  .hint{display:none}
-}
-@media (max-width:900px){
-  body{overflow:auto}
-  .board{height:auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;
-    grid-template-areas:"intro intro" "photo stat" "photo why" "work work" "exp cont"}
-  .intro{gap:30px}
-  .intro h1{font-size:20vw}
-  .intro h1 small{display:block;margin:14px 0 0;font-size:14px;vertical-align:0}
-  .status span{display:none}.status{padding:9px}
-  .facts3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .facts3>div:not(.hint){padding-right:12px;margin-right:12px}
-  .hint{display:none}
-  .tile{min-height:200px}
-  .work{min-height:260px}
-  .work .peek{width:44%;right:5%}
-  .work .list{max-width:52%}
-  .ab,.wy{grid-template-columns:minmax(0,1fr)}
-  .ab-side{position:static}
-  .ab-pic{max-width:280px}
-  .how ol{grid-template-columns:1fr}
-  .wy-n{font-size:28vw}
-  .wy-k{display:none}
-  .ctl small{display:none}
-  .wp,.wp.on{grid-template-columns:minmax(0,1fr)}
-  .vis{position:static}
-  .minis{grid-template-columns:1fr}
-  .xr>button{grid-template-columns:1fr 44px;gap:6px 14px}
-  .xr .yr,.xr .co,.xr .ro{grid-column:1}
-  .xr .pl{grid-row:1 / span 3;grid-column:2}
-  .xb .in{grid-template-columns:1fr}
-  .xb .ctx,.xb .grp{grid-column:1}
-  .xb .grp{grid-template-columns:1fr}
-  .sheet .x{top:14px;right:14px;width:44px;height:44px}
-}
-
-/* 统一单一字体：强调只用颜色 */
-*{font-style:normal!important}
-.it{font-family:inherit!important;font-weight:inherit!important;letter-spacing:inherit!important;font-size:inherit!important;color:var(--cobalt)}
-.work .it,.sheet.work .it{color:rgba(255,255,255,.6)}
-.lab .n,.ph .n{font-size:13px;letter-spacing:.08em;font-weight:500}
-.exp .yrs .it{margin-left:.15em}
-
-/* 阅读档案馆画廊 */
-.wp-ra.on{display:block}
-.gal{width:min(100%,calc((100vh - 300px) * 1.6),1180px);margin:0 auto clamp(36px,6vh,64px)}
-.gal-main{position:relative;border-radius:18px;overflow:hidden;background:#f3f1ec;aspect-ratio:16/10;box-shadow:0 30px 70px -20px rgba(0,0,40,.5);cursor:zoom-in}
-.gal-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .45s var(--out)}
-.gal-main img.fade{opacity:0}
-.gal-nav{position:absolute;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font-size:20px;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,40,.18);transition:.25s;z-index:2}
-.gal-nav:hover{background:var(--ink);color:#fff}
-.gal-nav.prev{left:18px}.gal-nav.next{right:18px}
-.gal-zoom{position:absolute;right:18px;bottom:18px;z-index:2;padding:8px 14px;border-radius:99px;background:rgba(22,23,28,.72);color:#fff;font-size:12.5px;letter-spacing:.06em}
-.gal-bar{display:flex;gap:18px;align-items:baseline;margin-top:16px}
-.gal-n{font-size:13px;letter-spacing:.1em;opacity:.7;font-variant-numeric:tabular-nums;flex:none}
-.gal-cap{font-size:15.5px}
-.gal-th{display:flex;gap:10px;margin-top:16px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.gal-th button{flex:none;width:112px;aspect-ratio:16/10;border-radius:8px;overflow:hidden;opacity:.5;outline:2px solid transparent;outline-offset:2px;transition:.25s}
-.gal-th button:hover{opacity:.85}
-.gal-th button.on{opacity:1;outline-color:#fff}
-.gal-th img{width:100%;height:100%;object-fit:cover;object-position:top}
-.ra-txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,90px);align-items:start}
-.ra-txt .cs{margin-top:0}
-.lb{position:fixed;inset:0;z-index:60;background:rgba(237,240,245,.96);display:none;align-items:center;justify-content:center;padding:48px 90px 70px;cursor:zoom-out}
-.lb.on{display:flex}
-.lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,40,.25)}
-.lb .gal-nav{position:fixed}
-.lb .lb-cap{position:fixed;left:0;right:0;bottom:22px;text-align:center;font-size:14px;color:var(--sub)}
-
-/* 关于我：学过的事 + 其他能力 */
-.learn{margin-top:clamp(36px,5vh,56px)}
-.learn h4,.also h4{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sub);margin-bottom:14px}
-.lg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.lg div{background:#fff;border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;transition:transform .35s var(--out),box-shadow .35s var(--out)}
-.lg div:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px rgba(30,40,90,.3)}
-.lg small{font-size:11px;letter-spacing:.12em;color:var(--cobalt);font-weight:500}
-.lg b{display:block;margin-top:8px;font-size:16px;font-weight:600;line-height:1.35}
-.lg span{display:block;margin-top:6px;font-size:13px;color:var(--sub);line-height:1.55}
-.also{margin-top:clamp(30px,4vh,44px)}
-.also dl{border-top:1px solid var(--ink)}
-.also dl div{display:grid;grid-template-columns:9em 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.also dt{font-weight:600}
-.also dd{color:#3c3e48}
-@media (max-width:1180px){.lg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.ra-txt{grid-template-columns:minmax(0,1fr)}.also dl div{grid-template-columns:1fr;gap:2px}.gal-nav{width:42px;height:42px;margin-top:-21px}.gal-nav.prev{left:10px}.gal-nav.next{right:10px}.gal-zoom{display:none}.lb{padding:20px}.lb .gal-nav{display:none}}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style>
+<meta name="description" content="Joni Lin leads China marketing at Innova Market Insights and builds her own products with AI.">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css?v=20261225">
+<script>try{var l=localStorage.getItem('joni-lang');if(l==='zh'){document.documentElement.dataset.lang='zh';document.documentElement.lang='zh-CN'}}catch(e){}</script>
 </head>
 <body>
-
-<main class="board" id="board">
-  <div class="tile intro" id="intro">
-    <div class="top">
-      <div class="brand"><span class="mono">JL</span><span>Portfolio · 2026</span></div>
-      <div class="right">
-        <div class="status"><i></i><span data-en="Open to AI roles · Shanghai">在看 AI 方向机会 · 上海</span></div>
-        <button class="lang" id="lang" type="button">EN</button>
-      </div>
-    </div>
-    <div>
-      <h1>Joni <span class="it">Lin</span><small>林君如</small></h1>
-      <div class="role"><span data-en="I'm a">我是</span><span class="slot"><b id="slot">增长型市场人</b></span></div>
-      <p class="bio" data-en="Six years in marketing and growth; now Marketing Lead, China at Innova Market Insights. At work I run content and lead generation on AI workflows I built. On my own time I taught myself to build with AI and shipped a paid product.">6 年市场与增长经验，现任 Innova Market Insights 中国区市场负责人。工作中，我用 AI 搭建了日常的内容与获客流程；工作之外，我自学 AI 编程，独立做出了一款付费产品。</p>
-    </div>
-    <div class="facts3">
-      <div><b>6 <span class="it" data-en="yrs">年</span></b><span data-en="growth, content<br>and team lead">增长、内容<br>与团队管理</span></div>
-      <div><b>9</b><span data-en="AI workflows<br>running daily">个每天在跑的<br>AI 工作流</span></div>
-      <div><b>1</b><span data-en="product I built<br>that people pay for">款自己做、<br>有人付费的产品</span></div>
-      <div class="hint"><span data-en="Tap a card to open">点击卡片展开</span><em>↘</em></div>
-    </div>
+<div class="mast" aria-hidden="true"><b></b><b></b></div>
+<div class="strip" aria-hidden="true"></div>
+<div class="hall" aria-hidden="true"><div class="track">
+  <div class="ch shelf"><img src="img/ra/wall.webp" width="3457" height="999" alt="" decoding="async"><div class="pull"><img src="img/ra/book.webp" width="1500" height="824" alt="" decoding="async"></div></div>
+  <div class="ch stats">
+    <div><figure class="f-genre"><img src="img/ra/genre.webp" width="1700" height="678" alt="" decoding="async"><figcaption><span class="en">What your library is made of</span><span class="zh">哪类书最多，一眼看出来</span></figcaption></figure>
+    <figure class="f-rings"><img src="img/ra/rings.webp" width="1700" height="496" alt="" decoding="async"><figcaption><span class="en">Every month of every year</span><span class="zh">每年每个月读了多少</span></figcaption></figure></div>
+    <div><figure class="f-height"><img src="img/ra/height.webp" width="1800" height="939" alt="" decoding="async"><figcaption><span class="en">How tall your books would stack</span><span class="zh">读过的书摞起来有多高</span></figcaption></figure></div>
+    <div><figure class="f-map"><img src="img/ra/map.webp" width="1700" height="649" alt="" decoding="async"><figcaption><span class="en">Where your authors come from</span><span class="zh">作者来自哪些国家</span></figcaption></figure>
+    <figure class="f-piles"><img src="img/ra/piles.webp" width="1700" height="598" alt="" decoding="async"><figcaption><span class="en">Finished, halfway and unopened</span><span class="zh">读完的、读到一半的、还没翻开的</span></figcaption></figure></div>
+    <div><figure class="f-calendar"><img src="img/ra/calendar.webp" width="1800" height="923" alt="" decoding="async"><figcaption><span class="en">What you read, day by day</span><span class="zh">哪天读了，读的是哪一本</span></figcaption></figure></div>
   </div>
-
-  <div class="tile photo go" id="photo" data-open="about" data-bg="#eef2f9">
-    <div class="lab"><span class="n">00</span><span class="plus"></span></div>
-    <img src="assets/joni-cut.webp" alt="Joni Lin" width="727" height="1200">
-    <span class="tag" data-en="About me">关于我</span>
+  <div class="ch report">
+    <div><figure class="f-annual"><img src="img/ra/annual.webp" width="1700" height="995" alt="" decoding="async"><figcaption><span class="en">The cover, made from the books of the year</span><span class="zh">封面由这一年读过的书组成</span></figcaption></figure></div>
+    <div><figure class="f-year"><img src="img/ra/year.webp" width="1102" height="910" alt="" decoding="async"><figcaption><span class="en">365 days, one square each</span><span class="zh">一年 365 格，每格是一天</span></figcaption></figure></div>
+    <div><figure class="f-days"><img src="img/ra/days.webp" width="1084" height="910" alt="" decoding="async"><figcaption><span class="en">A few days picked from the year</span><span class="zh">从一年里挑出来的几天</span></figcaption></figure></div>
+    <div><figure class="f-persona"><img src="img/ra/persona.webp" width="906" height="864" alt="" decoding="async"><figcaption><span class="en">Your reading personality</span><span class="zh">你的阅读人格</span></figcaption></figure></div>
   </div>
+</div></div>
+<canvas id="c" role="img" aria-label="Joni Lin as an animated character"></canvas>
 
-  <div class="tile stat" id="stat">
-    <div class="lab"><span data-en="In numbers">关键数字</span><div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div><div class="big" id="bigN">118.6<small>%</small></div><div class="cap" id="capN"></div></div>
-  </div>
+<header class="nav">
+  <a class="me" href="#top"><span class="en">Joni Lin</span><span class="zh">林君如</span></a>
+  <nav>
+    <a class="k" data-c="strengths" href="#strengths"><span class="en">Strengths</span><span class="zh">能力</span></a>
+    <a class="k" data-c="work" href="#work"><span class="en">Work</span><span class="zh">工作</span></a>
+    <a class="k" data-c="products" href="#products"><span class="en">Products</span><span class="zh">作品</span></a>
+    <a class="k" data-c="contact" href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+    <button id="lang" type="button"><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">English</span></button>
+    <a class="btn en" href="resume/Joni-Lin-Resume-EN.pdf" target="_blank" rel="noopener">Résumé PDF</a><a class="btn zh" href="resume/Joni-Lin-Resume-ZH.pdf" target="_blank" rel="noopener">简历 PDF</a>
+  </nav>
+</header>
 
-  <div class="tile why go" data-open="why">
-    <div class="lab"><span class="n">01</span><span class="plus"></span></div>
-    <div>
-      <div class="t-title">Why me</div>
-      <div class="t-sub cn" data-en="">五个方面</div>
-    </div>
+<main>
+<section class="sc cover" id="top"><div class="pin">
+  <div class="intro">
+    <h1><span class="en">Marketing lead who builds with AI</span><span class="zh"><span class="nb">会用 AI 做产品</span><span class="nb">的市场负责人</span></span></h1>
+    <p class="en">Six years in B2B marketing. At Innova I more than doubled China sales leads in one year, and a product I built on my own now has paying users.</p>
+    <p class="zh">6 年 B2B 市场经验。在 Innova 推动中国区销售线索一年增长一倍以上，独立开发的产品也已有付费用户。</p>
   </div>
+  <ul class="toc" aria-label="Chapters">
+    <li><a href="#strengths" data-s="strengths"><b><span class="en">Strengths</span><span class="zh">能力</span></b><small><span class="en">Growth, AI workflows, AI search, product design</span><span class="zh">获客增长、AI 工作流、AI 搜索、产品设计</span></small></a></li>
+    <li><a href="#work" data-s="work"><b><span class="en">Work</span><span class="zh">工作</span></b><small><span class="en">Innova Market Insights, FBIF &amp; FoodTalks</span><span class="zh">Innova Market Insights、FBIF &amp; FoodTalks</span></small></a></li>
+    <li><a href="#products" data-s="products"><b><span class="en">Products</span><span class="zh">作品</span></b><small><span class="en">Reading Archive and five more</span><span class="zh">阅读档案馆等六个作品</span></small></a></li>
+  </ul>
+</div></section>
 
-  <div class="tile work go" data-open="work">
-    <img class="peek" src="assets/work-shelf.jpg" alt="" width="1200" height="750">
-    <div class="lab txt"><span class="n">02</span><span class="plus"></span></div>
-    <div class="txt">
-      <div class="t-title">Selected <span class="it">work</span></div>
-      <div class="t-sub cn" data-en="">做出来的东西</div>
-      <div class="list" style="margin-top:16px">
-        <span><b>a</b><span data-en="Reading Archive · my own paid product">阅读档案馆 · 独立付费产品</span></span>
-        <span><b>b</b><span data-en="AI Skills · open source">AI Skills · 开源方法</span></span>
-        <span><b>c</b><span data-en="GEO · AI search visibility">GEO · 让 AI 搜索看见品牌</span></span>
-      </div>
-    </div>
-  </div>
+<section class="sc str" id="strengths"><div class="pin">
+  <h2><span class="en">What I’m good at</span><span class="zh">我擅长的事</span></h2>
+  <p class="tools"><span class="en">Claude, Codex, Cursor, DeepSeek API, HTML, CSS, JavaScript, Cloudflare, Photoshop, InDesign, Premiere</span><span class="zh">Claude、Codex、Cursor、DeepSeek API、HTML / CSS / JavaScript、Cloudflare、Photoshop、InDesign、Premiere</span></p>
+  <ul class="blks">
+    <li class="blk"><i></i><h3><span class="en">Growth</span><span class="zh">获客增长</span></h3><p class="en"><b>118.6% more</b> China sales leads in one year at Innova. Before that, I grew the FoodTalks site from zero to 3.8 million monthly page views.</p><p class="zh">在 Innova 推动中国区销售线索一年<b>增长 118.6%</b>。此前在 FoodTalks，把网站从零做到月均 380 万浏览量。</p></li>
+    <li class="blk"><i></i><h3><span class="en">AI workflows</span><span class="zh">AI 工作流</span></h3><p class="en"><b>9 AI Skills</b> I built support 12 everyday marketing tasks, from report articles and translation to email lists and sales decks.</p><p class="zh">自己搭建的 <b>9 个 AI Skill</b> 覆盖 12 项日常市场工作，包括报告转文章、翻译、邮件名单和销售物料。</p></li>
+    <li class="blk"><i></i><h3><span class="en">AI search</span><span class="zh">AI 搜索</span></h3><p class="en">Innova’s content ranks <b>first on Baidu</b> for “innova trends” in Chinese, and the AI assistants Doubao and ERNIE cite it.</p><p class="zh">在百度搜索“innova 趋势”，Innova 的内容<b>排名第一</b>，豆包、文心回答问题时也会引用。</p></li>
+    <li class="blk"><i></i><h3><span class="en">Product design</span><span class="zh">产品设计</span></h3><p class="en"><b>5 web products</b> designed, built and launched on my own. One of them, Reading Archive, already has paying users.</p><p class="zh">独立设计、开发并上线 <b>5 个网页产品</b>，其中阅读档案馆已有付费用户。</p></li>
+  </ul>
+</div></section>
 
-  <div class="tile exp go" data-open="exp">
-    <div class="lab"><span class="n">03</span><span class="plus"></span></div>
-    <div>
-      <div class="yrs">6 <span class="it">yrs</span></div>
-      <div class="t-title" style="font-size:clamp(22px,1.9vw,30px);margin-top:10px">Experience</div>
-      <div class="co">Innova · FoodTalks · iGEM</div>
-    </div>
-  </div>
+<section class="sc wrk" id="work">
+  <h2><span class="en">Work experience</span><span class="zh">工作经历</span></h2>
+  <ol class="climb">
+    <li><a href="#fbif"><b><span class="en">Marketing Specialist</span><span class="zh">市场专员</span></b></a></li>
+    <li><a href="#fbif"><b><span class="en">Assistant to CEO, New Media Manager</span><span class="zh">总裁助理、新媒体运营经理</span></b></a></li>
+    <li><a href="#fbif"><b><span class="en">plus HR Manager</span><span class="zh">兼人事经理</span></b></a></li>
+    <li class="now"><a href="#innova"><b><span class="en">Marketing Lead, China</span><span class="zh">中国区市场负责人</span></b></a></li>
+  </ol>
+  <p class="base"><span class="en">FBIF &amp; FoodTalks, 2020–2024. 2 promotions and 5 raises in the first 2 years.</span><span class="zh">FBIF &amp; FoodTalks，2020–2024，两年内晋升 2 次、加薪 5 次</span><span><span class="en">Innova, 2024 to now</span><span class="zh">Innova，2024 至今</span></span></p>
 
-  <div class="tile cont go" data-open="cont">
-    <div class="lab"><span class="n">04</span><span class="plus"></span></div>
-    <div>
-      <div class="t-title">Say <span class="it">hello</span></div>
-      <div class="mail" style="margin-top:8px">linjunru0210@gmail.com</div>
-    </div>
+  <article id="innova">
+    <h3>Innova Market Insights</h3>
+    <p class="role"><span class="en">Marketing Lead, China. April 2024 to now</span><span class="zh">中国区市场负责人，2024 年 4 月至今</span></p>
+    <p class="en">Global food and beverage trend intelligence, based in the Netherlands. I lead growth, content, trade shows and sales support for China, working with global headquarters.</p>
+    <p class="zh">全球食品饮料趋势洞察公司，总部在荷兰。负责中国区的获客、内容、展会和销售支持，与全球总部协作。</p>
+    <ul class="rows">
+      <li class="row">
+        <div><strong>+118.6%</strong><p class="en">China sales leads in 2024, compared with the year before</p><p class="zh">2024 年中国区销售线索，同比增长</p></div>
+        <div class="g bars" aria-hidden="true"><span style="--v:45.75%"><em>2023</em></span><span class=hi style="--v:100%"><em>2024</em></span></div></li>
+      <li class="row">
+        <div><strong><span class="en">3x</span><span class="zh">3 倍</span></strong><p class="en">leads from the annual trends launch, through a partnership with an industry platform</p><p class="zh">通过与行业平台合作，年度趋势发布带来的线索达到上一年的 3 倍</p></div>
+        <div class="g bars" aria-hidden="true"><span style="--v:33.33%"><em><span class="en">Year before</span><span class="zh">上一年</span></em></span><span class=hi style="--v:100%"><em><span class="en">With the partnership</span><span class="zh">合作后</span></em></span></div></li>
+      <li class="row">
+        <div><strong><span class="en">No. 1</span><span class="zh">第 1</span></strong><p class="en">on Baidu for “innova trends” in Chinese. I started the AI search program behind it, and Doubao and ERNIE now cite our content.</p><p class="zh">百度搜索“innova 趋势”的排名。AI 搜索优化项目由我发起，豆包、文心也在引用我们的内容。</p></div>
+        <div class="g find" aria-hidden="true"><em>innova 趋势</em><span class="hi"><em>Innova</em></span><span></span><span></span></div></li>
+      <li class="row">
+        <div><strong>156 m²</strong><p class="en">of trade show space at no venue cost: I secured a free booth at FBIF and a fully sponsored one at Anuga China</p><p class="zh">展位面积，场地费为零：争取到 FBIF 免费展位和 Anuga China 全额赞助展位</p></div>
+        <div class="g area" aria-hidden="true"><span class="hi" style="--v:1"><em>FBIF<br>96 m²</em></span><span style="--v:.7906"><em>Anuga<br>60 m²</em></span></div></li>
+    </ul>
+  </article>
+
+  <article id="fbif">
+    <h3>FBIF &amp; FoodTalks</h3>
+    <p class="role"><span class="en">From Marketing Specialist to Assistant to CEO, New Media and HR Manager. September 2020 to January 2024</span><span class="zh">从市场专员到总裁助理、新媒体运营经理兼人事经理，2020 年 9 月至 2024 年 1 月</span></p>
+    <p class="en">FBIF is a major food and beverage innovation forum in China, and FoodTalks is its media platform.</p>
+    <p class="zh">FBIF 食品饮料创新论坛是食品饮料行业的大型会展，FoodTalks 是旗下的行业媒体平台。</p>
+    <ul class="nums">
+      <li class="row"><strong><span class="en">2 promotions</span><span class="zh">2 次晋升</span></strong><p class="en">in my first two years</p><p class="zh">入职两年内</p></li>
+      <li class="row"><strong><span class="en">5 raises</span><span class="zh">5 次加薪</span></strong><p class="en">over the same period</p><p class="zh">同一时期</p></li>
+      <li class="row"><strong><span class="en">3.8M</span><span class="zh">380 万</span></strong><p class="en">monthly page views on FoodTalks, a site I grew from zero</p><p class="zh">FoodTalks 网站月均浏览量，由我从零做起</p></li>
+      <li class="row"><strong><span class="en">70K+</span><span class="zh">7 万+</span></strong><p class="en">WeChat followers on a new account. The first 2,000 came in two weeks.</p><p class="zh">公众号粉丝，从新账号做起，上线两周突破 2,000</p></li>
+      <li class="row"><strong><span class="en">25 people</span><span class="zh">25 人</span></strong><p class="en">across 5 departments, under my day-to-day management</p><p class="zh">分管 5 个部门的日常工作</p></li>
+      <li class="row"><strong><span class="en">9 deals</span><span class="zh">9 单</span></strong><p class="en">closed in 4 months, in my first sales role</p><p class="zh">首次承担销售工作，4 个月内签下</p></li>
+    </ul>
+    <p class="cta"><a class="btn" href="resume/Joni-Lin-Resume-EN.pdf" target="_blank" rel="noopener"><span class="en">Full résumé, English PDF</span><span class="zh">完整简历，英文 PDF</span></a><a class="btn" href="resume/Joni-Lin-Resume-ZH.pdf" target="_blank" rel="noopener"><span class="en">Full résumé, Chinese PDF</span><span class="zh">完整简历，中文 PDF</span></a></p>
+  </article>
+</section>
+
+<section class="sc ra" id="products"><div class="pin">
+  <h2 class="sr"><span class="en">Products: Reading Archive</span><span class="zh">作品：阅读档案馆</span></h2>
+  <div class="intro">
+    <p class="en">Turns a WeChat Reading library into a realistic bookshelf, with reading stats and an annual report. I have designed, built and run it on my own since June 2026.</p>
+    <p class="zh">把微信读书的藏书变成一面写实的书架，还有阅读统计和年度报告。2026 年 6 月起，由我独立设计、开发和运营。</p>
+    <a class="btn" href="https://yuedudanganguan.com" target="_blank" rel="noopener"><span class="en">Visit the site</span><span class="zh">打开网站</span></a>
   </div>
+  <ul class="facts">
+    <li><b>34,600+</b><small><span class="en">organic views from three posts</span><span class="zh">三篇内容的自然浏览量</span></small></li>
+    <li><b>3,500+</b><small><span class="en">visitors from 43 countries and regions since July</span><span class="zh">7 月以来的访客，来自 43 个国家和地区</span></small></li>
+    <li><b>10%</b><small><span class="en">of users who sync their shelf unlock the paid version</span><span class="zh">的同步用户解锁了付费完整版</span></small></li>
+  </ul>
+</div></section>
+
+<section class="sc hal" id="hall"><div class="pin">
+  <h2 class="sr"><span class="en">What Reading Archive does</span><span class="zh">阅读档案馆的三大板块</span></h2>
+  <ul class="three">
+    <li><button type="button"><i></i><b><span class="en">Bookshelf wall</span><span class="zh">书架墙</span></b><span class="en">Your WeChat Reading library on one wall. Spines match the real covers, and any book opens to its notes.</span><span class="zh">微信读书的藏书一步同步上架，书脊颜色取自真实封面，点开就能看划线和想法</span></button></li>
+    <li><button type="button"><i></i><b><span class="en">Reading analysis</span><span class="zh">阅读分析</span></b><span class="en">What you read, when you read it and where the authors come from, all drawn as charts.</span><span class="zh">读什么书、什么时候读、作者来自哪里，都画成看得懂的图</span></button></li>
+    <li><button type="button"><i></i><b><span class="en">Annual report</span><span class="zh">年度报告</span></b><span class="en">A year of reading as one web report. Every chapter can be shared on its own.</span><span class="zh">把一年的阅读写成一份网页报告，每一章都能单独分享</span></button></li>
+  </ul>
+</div></section>
+
+<section class="sc wrk gro" id="growth">
+  <h2><span class="en">From one post to a paid product</span><span class="zh">从一篇笔记到收费产品</span></h2>
+  <article>
+    <p class="en">Readers of my first post kept asking for the link, so I turned the project into a product: a free preview, then a one-time paid unlock, with the license key delivered automatically.</p>
+    <p class="zh">第一篇笔记发出后，很多读者来要链接，我就把它做成了正式产品：先免费预览，再一次性付费解锁，激活码自动发放。</p>
+    <ul class="rows">
+      <li class="row">
+        <div><strong>34,600+</strong><p class="en">organic views from three posts, with 1,900+ comments on Xiaohongshu</p><p class="zh">三篇内容带来的自然浏览，小红书评论 1,900 多条</p></div>
+        <div class="g bars" aria-hidden="true"><span class=hi style="--v:100%"><em><span class="en">Xiaohongshu 19,806</span><span class="zh">小红书 19,806</span></em></span><span class="o" style="--v:39.4%"><em><span class="en">Douban 7,800+</span><span class="zh">豆瓣 7,800+</span></em></span><span class="o" style="--v:35.4%"><em><span class="en">Xiaohongshu 7,007</span><span class="zh">小红书 7,007</span></em></span></div></li>
+      <li class="row">
+        <div><strong><span class="en">7x</span><span class="zh">7 倍</span></strong><p class="en">weekly visitors after I launched the annual report in December, compared with the week before. 489 reports have been made so far.</p><p class="zh">12 月上线年度报告后，周访客达到前一周的 7 倍，至今已生成 489 份报告</p></div>
+        <div class="g bars" aria-hidden="true"><span style="--v:13.4%"><em>206</em></span><span class=hi style="--v:100%"><em>1,534</em></span></div></li>
+      <li class="row">
+        <div><strong>10%</strong><p class="en">of users who synced their shelf went on to unlock the paid version, from July to 24 December</p><p class="zh">同步书架的用户中，10% 解锁了付费完整版（7 月至 12 月 24 日累计）</p></div>
+        <div class="g bars" aria-hidden="true"><span style="--v:100%"><em><span class="en">Visitors 3,582</span><span class="zh">访客 3,582</span></em></span><span class="o" style="--v:24%"><em><span class="en">Synced their shelf 861</span><span class="zh">同步书架 861</span></em></span><span class="hi o" style="--v:2.5%"><em><span class="en">Unlocked 88</span><span class="zh">解锁完整版 88</span></em></span></div></li>
+    </ul>
+    <p class="cta"><a class="btn" href="https://yuedudanganguan.com" target="_blank" rel="noopener"><span class="en">Visit Reading Archive</span><span class="zh">打开阅读档案馆</span></a></p>
+  </article>
+</section>
+
+<section class="sc pr" id="zhiyu"><div class="pin">
+  <div class="col"><h2><span class="en">Zhiyu</span><span class="zh">植遇</span></h2>
+  <div class="shot"><div class="reel" data-r="zhiyu"></div></div>
+  <div class="say"><p class="en">Take a photo of a plant, and a language model suggests up to three names with a confidence level for you to confirm. It is live, with a daily limit that keeps API costs under control.</p><p class="zh">拍一张植物照片，大模型给出最多 3 个候选名称和可信度，由用户确认。产品已上线，并用每日调用上限控制成本。</p>
+  <a class="btn" href="https://jonilin0210.github.io/zhiyu/" target="_blank" rel="noopener"><span class="en">Visit the site</span><span class="zh">打开网站</span></a></div></div>
+</div></section>
+
+<section class="sc pr" id="aiskills"><div class="pin">
+  <div class="col"><h2><span class="en">Marketing AI Skills</span><span class="zh">营销 AI Skills</span></h2>
+  <div class="shot"><div class="reel" data-r="skills"></div></div>
+  <div class="say"><p class="en">The workflows I use at work, rewritten in English and open-sourced: four Skills with a playbook and test cases.</p><p class="zh">把工作中实际使用的方法用英文重写并开源：4 个 Skill，附方法手册和测试用例。</p>
+  <a class="btn" href="https://github.com/JoniLIN0210/solo-marketer-ai-skills" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="zh">在 GitHub 上看</span></a></div></div>
+</div></section>
+
+<section class="sc pr tri" id="journals"><div class="pin">
+  <div class="col"><h2><span class="en">Three data journals</span><span class="zh">三本数据手账</span></h2>
+  <div class="shot"><div class="reel" data-r="film"></div><div class="reel" data-r="music"></div><div class="reel" data-r="june"></div></div>
+  <ul class="tabs">
+    <li><button type="button"><i></i><b><span class="en">Film Journal</span><span class="zh">观影志</span></b><span class="en">309 films and series, laid out as a magazine</span><span class="zh">309 部影视，做成一本杂志</span></button></li>
+    <li><button type="button"><i></i><b><span class="en">Music Journal</span><span class="zh">听歌手记</span></b><span class="en">13,957 plays since 2017, laid out as a record</span><span class="zh">2017 年以来的 13,957 次播放，做成一张唱片</span></button></li>
+    <li><button type="button"><i></i><b><span class="en">June’s Notebook</span><span class="zh">六月的小本子</span></b><span class="en">My corgi’s health records and photos, in an app</span><span class="zh">柯基六月的健康记录和相册，做成手机应用</span></button></li>
+  </ul>
+  <p class="open"><a class="btn" href="https://jonilin0210.github.io/film-journal/" target="_blank" rel="noopener"><span class="en">Open Film Journal</span><span class="zh">打开观影志</span></a><a class="btn" href="https://jonilin0210.github.io/music-journal/" target="_blank" rel="noopener"><span class="en">Open Music Journal</span><span class="zh">打开听歌手记</span></a><a class="btn" href="https://jonilin0210.github.io/wangji/" target="_blank" rel="noopener"><span class="en">Open June’s Notebook</span><span class="zh">打开六月的小本子</span></a></p></div>
+</div></section>
+
+<section class="sc end" id="contact"><div class="pin">
+  <h2 class="sr"><span class="en">Say hi</span><span class="zh">你好</span></h2>
+  <div class="mailbox"><a class="mail" href="mailto:linjunru0210@gmail.com">linjunru0210@gmail.com</a>
+    <p class="ai"><span class="en">The character of me is AI-generated.</span><span class="zh">人物形象和动画由 AI 生成</span></p>
+  </div>
+  <ul class="ways">
+    <li><a href="resume/Joni-Lin-Resume-EN.pdf" target="_blank" rel="noopener"><span class="en">Résumé in English, PDF</span><span class="zh">英文简历 PDF</span></a></li>
+    <li><a href="resume/Joni-Lin-Resume-ZH.pdf" target="_blank" rel="noopener"><span class="en">Résumé in Chinese, PDF</span><span class="zh">中文简历 PDF</span></a></li>
+    <li><a href="https://github.com/JoniLIN0210" target="_blank" rel="noopener">GitHub</a></li>
+  </ul>
+</div></section>
 </main>
-
-<div class="sheet" id="sheet" role="dialog" aria-modal="true">
-  <button class="x" id="close" aria-label="Close"></button>
-  <div class="scroller" id="scroller"></div>
-</div>
-
-<div class="panels" id="panels">
-
-  <!-- ═════ 00 关于我 ═════ -->
-  <div data-panel="about">
-    <div class="ph st"><span class="n">00</span><span data-en="About">关于我</span></div>
-    <h2 class="ph-title st" style="--d:1">About <span class="it">me</span></h2>
-    <div class="ab">
-      <div class="ab-side st" style="--d:2">
-        <div class="ab-pic"><img src="assets/joni-cut.webp" alt="Joni Lin" width="727" height="1200"></div>
-        <dl>
-          <div><dt data-en="Name">姓名</dt><dd>Joni Lin · 林君如</dd></div>
-          <div><dt data-en="Based in">所在地</dt><dd data-en="Shanghai">上海</dd></div>
-          <div><dt data-en="Now">现在</dt><dd data-en="Marketing Lead, China · Innova">Innova 中国区市场负责人</dd></div>
-          <div><dt data-en="Studied">专业</dt><dd data-en="Food Science (B.Eng.)">食品科学与工程 · 本科</dd></div>
-          <div><dt data-en="Languages">语言</dt><dd data-en="Chinese · English">中文 · 英语</dd></div>
-        </dl>
-      </div>
-      <div class="st" style="--d:3">
-        <div class="story">
-          <p data-en="I'm Joni Lin, based in Shanghai. I studied food science and engineering, and in six years of work I have done new media, marketing, HR, recruiting and sales. I now lead marketing for China at Innova Market Insights.">我是林君如（Joni），在上海工作。本科读食品科学与工程，工作 6 年，做过新媒体、市场、人事、招聘和销售，现在是 Innova Market Insights 中国区市场负责人。</p>
-          <p data-en="My first job was at FoodTalks, a food-industry media and events company. I joined with no experience as a marketing assistant, then became assistant to the CEO while also serving as <mark>new media operations manager</mark>, and later took on HR manager as well. Website growth, SEO, communities, WeChat publishing, recruiting, sales and team management: I learned each of them on the job, and each produced results. In two years I received <mark>five raises and two promotions</mark>.">第一份工作在食品行业媒体与会展公司 FoodTalks。我 0 经验入职，从市场专员做起，之后担任总裁助理，同时兼任<mark>新媒体运营经理</mark>，后来又兼任人事经理。网站推广、SEO、社群、公众号、招聘、销售、团队管理，都是我在这份工作里边做边学的，每一项都做出了结果。两年里，我<mark>加薪 5 次、晋升 2 次</mark>。</p>
-          <p data-en="In 2024 I joined Innova Market Insights, a well-known global market insights consultancy for the food and beverage industry. I am the only marketer in China, covering trade shows, content, email and sales support. To do all of it well on my own, I started using AI systematically: I turned recurring work into fixed processes that AI carries out and I check. In 2024, sales leads in China grew <mark>118.6%</mark>.">2024 年我加入 Innova Market Insights，这是全球食品饮料行业知名的市场咨询公司。中国区的市场工作由我一个人负责，包括展会、内容、邮件和销售支持。为了一个人把这些事做好，我开始系统地使用 AI：把重复的工作整理成固定流程，由 AI 按流程完成，我来检查。2024 年，中国区销售线索增长了 <mark>118.6%</mark>。</p>
-          <p data-en="Outside work, I taught myself to build software with AI and launched the Reading Archive as a paid product. I have also tried GEO, a WeChat mini program and a podcast. When a new tool or method appears, I build something with it myself and let the results tell me whether to keep going.">工作之外，我自学用 AI 写代码，独立做出了“阅读档案馆”并上线收费；也试过 GEO、微信小程序和播客。有新的工具和方法出来，我会先自己动手做一遍，再看结果决定要不要继续投入。</p>
-        </div>
-        <div class="learn">
-          <h4 data-en="Learned from scratch, with results">从零学起，并做出结果</h4>
-          <div class="lg">
-            <div><small>FOODTALKS</small><b data-en="Website growth &amp; SEO">网站运营与 SEO</b><span data-en="3.8M monthly page views, 650K+ visitors">月均 PV 380 万、UV 65 万+</span></div>
-            <div><small>FOODTALKS</small><b data-en="Community building">社群运营</b><span data-en="150+ WeChat groups, 30,000+ members">150+ 个微信群、3 万+ 人</span></div>
-            <div><small>FOODTALKS</small><b data-en="WeChat publishing">公众号运营</b><span data-en="2,000 followers in two weeks, later 70,000+">新号两周涨粉 2,000+，后达 7 万+</span></div>
-            <div><small>FOODTALKS</small><b data-en="Recruiting">招聘</b><span data-en="16 hires; 3,854 volunteer sign-ups, a record">发出 16 个 offer；志愿者招募 3,854 人报名，创历史新高</span></div>
-            <div><small>FOODTALKS</small><b data-en="Sales">销售</b><span data-en="9 deals in my first four months of selling">第一次做销售，4 个月成交 9 单</span></div>
-            <div><small>FOODTALKS</small><b data-en="Team management">团队管理</b><span data-en="5 departments, 25 direct reports, a 200+ part-time team">分管 5 个部门、25 人，组建 200+ 人兼职团队</span></div>
-            <div><small>INNOVA</small><b>GEO</b><span data-en="187 posts in five weeks; branded search reached page one">5 周发布 187 篇，品牌词进入百度首页</span></div>
-            <div><small data-en="READING ARCHIVE">阅读档案馆</small><b data-en="Building with AI">AI 编程</b><span data-en="Shipped a paid product alone; 10+ orders">独立上线付费产品，成交 10+ 单</span></div>
-          </div>
-        </div>
-        <div class="also">
-          <h4 data-en="Other strengths">其他能力</h4>
-          <dl>
-            <div><dt data-en="Cross-team work">跨团队协作</dt><dd data-en="Work daily with global HQ and the China sales team; handle vendors and trade-show organisers myself.">日常与全球总部、中国销售团队协作，独立对接供应商和展会主办方。</dd></div>
-            <div><dt data-en="Negotiation">资源谈判</dt><dd data-en="Won a free 96 m² booth at FBIF, the largest in Innova China's history, and a fully sponsored 60 m² booth at Anuga China.">谈下 FBIF 96㎡ 免费展位（Innova 中国区史上面积最大）和 Anuga China 60㎡ 全额赞助展位。</dd></div>
-            <div><dt data-en="Design">审美与设计</dt><dd data-en="Designed the look and interaction of the Reading Archive and this site; fluent in Photoshop, Premiere and InDesign.">阅读档案馆和这个网站的视觉与交互由我完成；熟练使用 Photoshop、Premiere、InDesign。</dd></div>
-            <div><dt data-en="English">英文</dt><dd data-en="Read and translate English industry reports every day; my open-source project is written in English.">每天阅读、翻译英文行业报告；开源项目用英文撰写。</dd></div>
-            <div><dt data-en="Project management">项目管理</dt><dd data-en="Deputy leader of the FJNU-China iGEM team, which won an international gold medal among 343 teams.">大学时任 iGEM 团队副队长，负责项目管理，团队在 343 支队伍中获得国际金奖。</dd></div>
-          </dl>
-        </div>
-        <div class="life">
-          <h4 data-en="Outside work">工作之外</h4>
-          <p data-en="I read a lot and watch a lot of films, and turned both into side projects: the <a href='https://yuedudanganguan.com' target='_blank' rel='noopener'>Reading Archive</a>, and a magazine-style <a href='https://jonilin0210.github.io/film-journal/' target='_blank' rel='noopener'>Film Journal</a> of 283 films from 34 countries.">爱读书，也爱看电影，两个爱好都做成了作品：<a href="https://yuedudanganguan.com" target="_blank" rel="noopener">阅读档案馆</a>，和一本收录 283 部、来自 34 个国家和地区影片的<a href="https://jonilin0210.github.io/film-journal/" target="_blank" rel="noopener">观影志</a>。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═════ 01 优势 ═════ -->
-  <div data-panel="why">
-    <div class="ph st"><span class="n">01</span><span data-en="Strengths">优势</span></div>
-    <h2 class="ph-title st" style="--d:1">Why <span class="it">me</span></h2>
-    <div class="wy">
-      <div class="st" style="--d:2"><div class="wy-n" id="wyN">01</div><div class="wy-k" data-en="Five areas, each with concrete results.">五个方面，每条都附有具体结果。</div></div>
-      <div class="st" style="--d:3">
-        <div class="deck" id="deck">
-          <article class="card">
-            <div class="kk" data-en="AI WORKFLOWS">AI 工作流</div>
-            <h3 data-en="I built AI workflows I use every day">用 AI 搭起每天在用的工作流程</h3>
-            <p data-en="I listed every recurring task in my one-person marketing role, wrote down the standard, allowed sources and off-limits actions for each, and turned them into Skills an AI can follow. The system is in daily use and moved from Claude to Codex intact.">我把一个人负责的市场工作逐项梳理，为每项任务写清楚标准、可用来源和不能做的事，整理成 AI 可以照着执行的 Skill。这套流程在日常工作中稳定使用，并从 Claude 完整迁移到了 Codex。</p>
-            <ul>
-              <li data-en="<b>12 recurring tasks → 9 Skills → 1 routed system</b>"><b>12 项重复任务 → 9 个 Skill → 1 套带路由的体系</b></li>
-              <li data-en="Each Skill has source rules, quality gates and draft / submit / publish permission levels">每个 Skill 都有来源规则、质量关卡和“草稿 / 提交 / 发布”三级权限</li>
-              <li data-en="The method is open-sourced in English on GitHub">方法已用英文开源到 GitHub</li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="kk" data-en="EVALUATION">核验与评测</div>
-            <h3 data-en="I build checks for AI output">给 AI 的输出设计核对方法</h3>
-            <p data-en="AI can invent numbers or take actions nobody approved. For each kind of output I set a check: claims must match the source, quotes must be found in the user's own notes, and email lists are tested for missed exclusions before sending.">AI 会编造数字，也可能做出没被允许的操作。我为每类产出设计了核对方式：结论要能对上原文，引用要能在用户自己的笔记里找到，邮件名单发送前要检查有没有漏掉排除对象。</p>
-            <ul>
-              <li data-en="Report-to-article: <b>claim-by-claim check table</b> and tiered disclosure rules">报告转文章：<b>逐条核对表</b>加信息分级公开规则</li>
-              <li data-en="GEO: a <b>7 questions × 5 AI platforms</b> re-test on a schedule">GEO：<b>“7 个问题 × 5 个 AI 平台”</b>定期复测</li>
-              <li data-en="AI reading letter: quote check, plus a 30–50 sample test for faithfulness, personalization and cost per report">AI 年度阅读回信：原句核对，再用 30–50 条样本评测忠实度、个性化和单份成本</li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="kk" data-en="GROWTH">增长</div>
-            <h3 data-en="Six years of measurable growth results">6 年都在负责可量化的增长结果</h3>
-            <p data-en="At a media company and then a market insights consultancy, I have been responsible for results measured in numbers: traffic, followers, leads and conversion. I segment the audience first, then adjust content and channels based on the data.">从行业媒体到市场咨询公司，我负责的都是能用数字衡量的结果：流量、粉丝、线索和转化。我会先给用户分层，再根据数据调整内容和渠道。</p>
-            <ul>
-              <li data-en="Innova: <b>2,153 leads in 2024, up 118.6%</b> from 985 the year before">Innova：<b>2024 年销售线索 2,153 个，同比增长 118.6%</b>（上一年 985 个）</li>
-              <li data-en="FoodTalks: <b>10× traffic in one month</b>, then 3.8M monthly page views and 650K+ visitors">FoodTalks：<b>一个月流量涨 10 倍</b>，之后稳定在月均 PV 380 万、UV 65 万+</li>
-              <li data-en="Topic emails turned <b>2.9% of recipients into leads</b> (26 of 889)">主题邮件把 <b>2.9% 的收件人变成线索</b>（889 人中 26 人）</li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="kk" data-en="BUILDING">动手能力</div>
-            <h3 data-en="I can build a product and sell it">能独立把产品做出来，并卖出去</h3>
-            <p data-en="I split product requirements into small steps, build them with AI coding tools and test each one myself. For the Reading Archive I did everything alone, from requirements and design to front end, back end, payment and tracking. This site was built the same way.">我把产品需求拆成小的迭代，用 AI 编程工具逐步实现，每一步自己验收。阅读档案馆从需求、设计、前后端到收费和数据追踪，都是我一个人完成的；你现在看到的这个网站也是。</p>
-            <ul>
-              <li data-en="Reading Archive: designed and built alone, full stack on Cloudflare">阅读档案馆：独立设计开发，Cloudflare 全栈部署</li>
-              <li data-en="One Xiaohongshu post: <b>19,806 views, 1,560 comments</b>, many asking for the link">一篇小红书笔记 <b>19,806 次浏览、1,560 条评论</b>，很多人在评论区要链接</li>
-              <li data-en="<b>10+ paid orders</b> with almost no promotion">几乎没有推广，成交 <b>10+ 单</b></li>
-            </ul>
-          </article>
-          <article class="card">
-            <div class="kk" data-en="LEARNING">学习能力</div>
-            <h3 data-en="I learn fast and get results in new areas">学得快，换到新领域也能做出结果</h3>
-            <p data-en="I started my career with no experience. In my first job I took on marketing, new media, HR, recruiting and sales, learning each from scratch, and received five raises and two promotions in two years. At Innova I went on to teach myself GEO and AI coding, again with results.">我 0 经验进入职场，在第一份工作里先后做了市场、新媒体、人事、招聘和销售，每一项都是从头学起，两年里加薪 5 次、晋升 2 次。到 Innova 后，我又自学了 GEO 和 AI 编程，也都做出了结果。</p>
-            <ul>
-              <li data-en="First time selling: <b>9 deals in 4 months</b>">第一次做销售，<b>4 个月成交 9 单</b></li>
-              <li data-en="Oversaw <b>5 departments and 25 people</b>; built a 200+ part-time team">分管 <b>5 个部门、25 人</b>，组建 200+ 人兼职团队</li>
-              <li data-en="Won a <b>free 96 m² FBIF booth</b>, the largest in Innova China's history">谈下 <b>FBIF 96㎡ 免费展位</b>，Innova 中国区史上面积最大</li>
-            </ul>
-          </article>
-        </div>
-        <div class="ctl">
-          <div class="bars" id="bars"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-          <small data-en="Tap the card or use ← →">点卡片或用 ← → 翻页</small>
-          <button class="rb" id="prev" aria-label="Previous">←</button>
-          <button class="rb" id="next" aria-label="Next">→</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ═════ 02 作品 ═════ -->
-  <div data-panel="work">
-    <div class="ph st"><span class="n">02</span><span data-en="Work">作品</span></div>
-    <h2 class="ph-title st" style="--d:1">Selected <span class="it">work</span></h2>
-    <div class="tabs st" style="--d:2" id="tabs">
-      <button class="on">Reading Archive</button><button>AI Skills</button><button>GEO</button><button data-en="More">更多</button>
-    </div>
-    <div class="wk st" style="--d:3">
-
-      <div class="wp wp-ra on">
-        <div class="gal" id="gal">
-          <div class="gal-main" id="galMain"><img id="galImg" src="assets/ra/01.webp" alt="" width="1600" height="1000"><button class="gal-nav prev" id="galPrev" aria-label="Previous">←</button><button class="gal-nav next" id="galNext" aria-label="Next">→</button><span class="gal-zoom" data-en="Click to enlarge">点击放大</span></div>
-          <div class="gal-bar"><span class="gal-n" id="galN">01 / 12</span><span class="gal-cap" id="galCap"></span></div>
-          <div class="gal-th" id="galTh"></div>
-        </div>
-        <div class="ra-txt">
-          <div>
-            <h3>Reading Archive</h3>
-            <div class="cnm cn" data-en="">阅读档案馆 · 独立产品 · 2026.06 – 至今</div>
-            <p class="lede" data-en="A product I designed, built, launched and charge for on my own. It turns WeChat Reading data into a personal reading archive.">我独立设计、开发、上线并收费的产品，把微信读书的阅读数据整理成一座个人阅读档案馆。</p>
-            <div class="nums">
-              <div><b data-count="19806">19,806</b><span data-en="views, one post">单篇笔记浏览</span></div>
-              <div><b data-count="1560">1,560</b><span data-en="comments">评论</span></div>
-              <div><b data-count="1962">1,962</b><span data-en="likes">点赞</span></div>
-              <div><b data-count="1271">1,271</b><span data-en="saves">收藏</span></div>
-            </div>
-            <a class="out" href="https://yuedudanganguan.com" target="_blank" rel="noopener">yuedudanganguan.com <i>↗</i></a>
-          </div>
-          <dl class="cs">
-            <div><dt data-en="Problem">起点</dt><dd data-en="WeChat Reading shows the record for each book, but makes it hard to look back on what you read over the years, how much, and how your taste changed.">微信读书能看到单本书的记录，但很难回看自己多年来读了什么、读了多少、偏好怎样变化。</dd></div>
-            <div><dt data-en="Build">做法</dt><dd data-en="A wall of book spines, reading stats, monthly and annual reports, a content map, share images and highlight export to Word. Built with Claude and Codex in small, testable steps: HTML / CSS / JS front end, <b>Cloudflare Workers, KV and D1</b> back end, Browser Rendering for share images, Turnstile against abuse.">做了书架墙、阅读统计、月度与年度报告、内容地图、分享图，以及划线与想法导出 Word。用 Claude / Codex 拆成可验收的小迭代完成：HTML / CSS / JS 前端，<b>Cloudflare Workers、KV、D1</b> 后端，Browser Rendering 生成分享图，Turnstile 防刷。</dd></div>
-            <div><dt data-en="Monetize">商业化</dt><dd data-en="Many commenters on one post asked for the link, so I designed <b>free preview + one-time unlock</b>: license keys, server-side entitlement checks, and a visit → sync → activation funnel tracked in D1.">一篇小红书笔记下很多人留言要链接。我据此设计了<b>“免费预览 + 买断完整版”</b>：激活码授权、服务端权益校验，并在 D1 里追踪“访问 → 同步 → 激活”漏斗。</dd></div>
-            <div><dt data-en="Next · AI">下一步</dt><dd data-en="An LLM-written annual reading letter: a two-step prompt plus a quote check, so every quoted line must exist in the user's own notes; model choice and cost decided on a 30–50 sample test set.">LLM 生成的“年度阅读回信”：两步提示词加原句核对，每句引用都必须能在用户自己的笔记里找到；用 30–50 条样本的评测来选模型、算单份成本。</dd></div>
-          </dl>
-        </div>
-      </div>
-
-      <div class="wp">
-        <div>
-          <h3>AI Skills for a one-person marketing team</h3>
-          <div class="cnm cn" data-en="">一人市场团队的 AI Skills · GitHub 开源</div>
-          <p class="lede" data-en="This comes from my daily work: I write down how each task should be done, so the AI does it to the same standard every time and I can check the result.">这套方法来自我的日常工作：把每项任务的做法写清楚，让 AI 每次按同样的标准完成，我也能据此检查结果。</p>
-          <dl class="cs">
-            <div><dt data-en="Problem">起点</dt><dd data-en="I handle all marketing in China alone: content, leads, email, trade shows and sales material. With ad-hoc prompts, the AI often forgot rules, invented numbers or took actions nobody approved.">中国区市场工作由我一个人负责，内容、线索、邮件、展会和销售物料都要做。只靠临时写提示词，AI 常会忘记规则、编造数字，或做出没被批准的操作。</dd></div>
-            <div><dt data-en="Build">做法</dt><dd data-en="Mapped 12 recurring tasks into <b>9 Skills</b>, then merged them into one routed system. Each Skill states its sources, bans competitor data, sets quality gates and separates draft / submit / publish permissions. When I moved from Claude to Codex, the rules came along intact.">梳理 12 项重复任务，沉淀为 <b>9 个 Skill</b>，再合并成一套带路由的体系。每个 Skill 写明可用来源、禁用竞品数据、设质量关卡，并把“草稿 / 提交 / 发布”分开授权。工具从 Claude 换到 Codex 时，规则完整迁移。</dd></div>
-            <div><dt data-en="Open source">开源</dt><dd data-en="Rewritten in English as <b>4 complete Skills</b> (report-to-article, GEO publishing, email lists, localization) with test cases, a method guide and fictional examples. Every file passed a sensitive-term scan before release.">用英文重写成 <b>4 个完整 Skill</b>（报告转文章、GEO 发布、邮件名单、文档本地化），配测试用例、方法文档和虚构公司示例；发布前每个文件都过了敏感信息扫描。</dd></div>
-          </dl>
-          <a class="out" href="https://github.com/JoniLIN0210/solo-marketer-ai-skills" target="_blank" rel="noopener">GitHub <i>↗</i></a>
-        </div>
-        <div class="vis">
-          <div class="rules" id="rules">
-            <div class="rh"><span data-en="FIVE PRINCIPLES">五条原则</span><span data-en="TAP TO OPEN">点击展开</span></div>
-            <div class="rule on"><button><i>1</i><span data-en="Write the rule once.">规则写一次。</span><span>+</span></button><div class="ans"><p data-en="If I have explained something to the AI twice, it belongs in a Skill.">同一件事给 AI 解释过两次，就该写进 Skill。</p></div></div>
-            <div class="rule"><button><i>2</i><span data-en="Facts need a source.">事实要有出处。</span><span>+</span></button><div class="ans"><p data-en="A number with no source is marked missing, never filled in.">找不到出处的数字标为缺失，绝不填补。</p></div></div>
-            <div class="rule"><button><i>3</i><span data-en="Preparing is not publishing.">准备不等于发布。</span><span>+</span></button><div class="ans"><p data-en="Drafting, saving, submitting, publishing and changing live settings are five different permissions.">起草、存草稿、提交、发布、改线上配置，是五种不同的授权。</p></div></div>
-            <div class="rule"><button><i>4</i><span data-en="Generated is not done.">“生成了”不等于“做完了”。</span><span>+</span></button><div class="ans"><p data-en="Open the file, check the list for leaks, read back the platform status.">文件要打开检查，名单要查泄漏，平台状态要回读。</p></div></div>
-            <div class="rule"><button><i>5</i><span data-en="Fix the class, not the case.">改一类，不改一个。</span><span>+</span></button><div class="ans"><p data-en="One error found means checking for every error of the same kind.">发现一个错误，就去查同类的所有错误。</p></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wp">
-        <div>
-          <h3>Making a brand visible to AI search</h3>
-          <div class="cnm cn" data-en="">让品牌被 AI 搜索看见 · Innova · 主动发起</div>
-          <p class="lede" data-en="A project I started myself after noticing that AI search rarely surfaced our brand. I worked on both content and the website.">这是我主动发起的项目：发现 AI 搜索很难找到我们的品牌后，我从内容和官网两方面做了调整。</p>
-          <dl class="cs">
-            <div><dt data-en="Problem">起点</dt><dd data-en="Almost all our content lived inside WeChat, a closed ecosystem that AI search engines such as Kimi, DeepSeek and ERNIE cannot crawl. When prospects asked AI about our field, we were hard to find.">品牌内容几乎都在公众号里，而公众号是封闭生态，Kimi、DeepSeek、文心这些 AI 搜索抓取不到。潜在客户用 AI 搜行业问题时，我们很难出现在答案里。</dd></div>
-            <div><dt data-en="Build">做法</dt><dd data-en="Published <b>187 posts in about five weeks</b> on Zhihu, Baijiahao and Toutiao. Built a Chinese website with AI coding, made for machines to read: llms.txt, sitemap, FAQ structured data, plus a demo-request form and lead back end.">约 <b>5 周在知乎、百家号、头条发布 187 篇</b>内容；用 AI 编程搭了一个“为机器可读而建”的中文官网：llms.txt、sitemap、FAQ 结构化数据，外加预约演示表单和线索后台。</dd></div>
-            <div><dt data-en="Measure">衡量</dt><dd data-en="Designed a <b>7 questions × 5 AI platforms</b> re-test to track whether and how the brand is mentioned over time.">设计了 <b>“7 个问题 × 5 个 AI 平台”</b>的复测表，定期追踪品牌有没有被提到、怎么被提到。</dd></div>
-            <div><dt data-en="Result">结果</dt><dd data-en="Baidu branded search went from <b>no organic result to page-one coverage</b>, and Baidu ERNIE began citing our Zhihu content.">百度品牌词从<b>没有自然结果到首页覆盖</b>，文心一言开始引用我们的知乎内容。</dd></div>
-          </dl>
-        </div>
-        <div class="vis">
-          <div class="mx">
-            <div class="cap"><span data-en="7 QUESTIONS × 5 AI PLATFORMS">7 个问题 × 5 个 AI 平台</span><span data-en="RE-TEST">定期复测</span></div>
-            <div class="g75" id="g75"></div>
-            <div class="row"><span data-en="An illustration of the method, not a score sheet.">复测方法示意，不代表每格实际结果。</span><button class="again" id="again" data-en="Run again ↻">再测一次 ↻</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="wp">
-        <div class="minis">
-          <div class="mini"><small data-en="SIDE PROJECT">个人项目</small><h4 data-en="Film Journal">观影志</h4><p data-en="My Douban history, 283 films from 34 countries, rebuilt as a magazine-style library with a yearly report.">把豆瓣上看过的 283 部、来自 34 个国家和地区的影视，排成一本杂志式私人片库，带年度报告。</p><a href="https://jonilin0210.github.io/film-journal/" target="_blank" rel="noopener" data-en="Open ↗">打开看看 ↗</a></div>
-          <div class="mini"><small data-en="DATA PIPELINE">数据流程</small><h4 data-en="587-product database, localized">587 款饮品数据库英译</h4><p data-en="An AI-assisted Python pipeline that translated a China fresh-drink database into English against a controlled glossary, so every term reads the same way.">用 AI 辅助的 Python 流程，把中国现制饮品数据库译成英文，按受控术语表统一用词，保证同一个词全库一个译法。</p></div>
-          <div class="mini"><small data-en="LIFECYCLE EMAIL">邮件运营</small><h4 data-en="A list builder with zero leaks">零泄漏的邮件名单</h4><p data-en="3,000+ contacts segmented by business type and topic. Customers, unsubscribes and the blocklist are excluded by rule and verified before every send.">3,000+ 联系人按业务类型和主题分层；客户、退订、黑名单按规则排除，每次发送前都核查到零泄漏。</p></div>
-          <div class="mini"><small data-en="LEAD CAPTURE">获客页面</small><h4 data-en="Gated report pages">报告节选与线索收集页</h4><p data-en="Lightweight pages built with AI that put report excerpts behind a form, connecting content marketing, lead capture and sales follow-up.">借助 AI 做的轻量页面：报告节选加内容门控和线索表单，把内容营销、获客和销售跟进连成一条线。</p></div>
-          <div class="mini"><small data-en="PROTOTYPE">产品原型</small><h4 data-en="WeChat mini program">微信小程序原型</h4><p data-en="A personal food library with a spin-the-wheel picker, from requirements and interaction flow to pages and submission notes, built with Cursor and Codex.">“个人食物库 + 转盘选择”小程序，从需求定义、交互流程到页面实现和提交说明，用 Cursor / Codex 完成。</p></div>
-          <div class="mini"><small data-en="IN PROGRESS">筹备中</small><h4 data-en="A podcast, with AI in the loop">播客，AI 全程参与</h4><p data-en="AI helps with show positioning, interview outlines, transcripts and the editing workflow. The first interview is recorded.">用 AI 辅助节目定位、访谈提纲、录音整理和剪辑流程设计，已完成首轮采访录音。</p></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ═════ 03 经历 ═════ -->
-  <div data-panel="exp">
-    <div class="ph st"><span class="n">03</span><span data-en="Experience">经历</span></div>
-    <h2 class="ph-title st" style="--d:1">Experience</h2>
-    <p class="ph-sub st" style="--d:2" data-en="New media, marketing, HR, recruiting and sales, each with results I can put numbers on.">做过新媒体、市场、人事、招聘和销售，每一段都有可以量化的结果。</p>
-    <div class="xp st" style="--d:3" id="xp">
-      <div class="xr on">
-        <button><span class="yr">2024 – <span data-en="now">至今</span></span><span class="co">Innova Market Insights</span><span class="ro" data-en="Marketing Lead, China">中国区市场负责人</span><span class="pl"></span></button>
-        <div class="xb"><div><div class="in">
-          <div class="ctx" data-en="A well-known global market insights consultancy for the food and beverage industry. As the only marketer in China, I handle trade shows, digital, content, email, brand and sales enablement, plus budget and vendors, working with global HQ and the China sales team.">全球食品饮料行业知名的市场咨询公司。我是中国区唯一的市场人员，负责展会、数字营销、内容、邮件、品牌与销售支持，以及预算和供应商管理，与全球总部和中国销售团队协作。</div>
-          <div class="grp"><em data-en="GROWTH">增长</em><ul>
-            <li data-en="<b>2,153 sales leads in 2024, up 118.6%</b> from 985 in 2023, through data-led changes to content, email and events."><b>2024 年销售线索 2,153 个，比 2023 年的 985 个增长 118.6%</b>，靠的是用数据持续调整内容、邮件和展会策略。</li>
-            <li data-en="Segmented 3,000+ contacts by business type and topic with zero-leak exclusion rules; topic emails converted <b>2.9% of recipients into leads</b> (26 of 889).">3,000+ 联系人按业务类型和主题分层，排除规则零泄漏；主题邮件把 <b>2.9% 的收件人转化为线索</b>（889 人中 26 人）。</li>
-          </ul></div>
-          <div class="grp"><em data-en="AI">AI</em><ul>
-            <li data-en="Built the AI workflow system behind the team's output: <b>12 recurring tasks, 9 reusable Skills</b>, with source tracing, a ban on competitor data and human sign-off.">搭建支撑日常产出的 AI 工作流体系：<b>12 项重复任务、9 个可复用 Skill</b>，带来源追溯、竞品数据禁用和人工验收。</li>
-            <li data-en="Started GEO on my own initiative: <b>187 posts in five weeks</b> and a machine-readable website; branded search reached page one.">主动发起 GEO：<b>5 周 187 篇内容</b>加一个机器可读的官网，品牌词进入百度首页。</li>
-            <li data-en="Built report-excerpt pages, gated content and lead forms with AI, connecting content, lead capture and sales follow-up.">借助 AI 做报告节选页、内容门控和线索收集页，把内容、获客与销售跟进连起来。</li>
-          </ul></div>
-          <div class="grp"><em data-en="NEGOTIATION">资源谈判</em><ul>
-            <li data-en="FBIF: a <b>free 96 m² booth</b>, the largest in Innova China's history.">FBIF：<b>96㎡ 免费展位</b>，Innova 中国区史上面积最大。</li>
-            <li data-en="Anuga China: a <b>fully sponsored 60 m² booth</b>, build and travel included, plus speaking and livestream slots.">Anuga China：<b>60㎡ 全额赞助展位</b>，含搭建与差旅，并争取到演讲、直播等权益。</li>
-          </ul></div>
-        </div></div></div>
-      </div>
-      <div class="xr">
-        <button><span class="yr">2020 – 2024</span><span class="co" data-en="FoodTalks (Simba Business Consulting)">FoodTalks（上海辛巴商务咨询）</span><span class="ro" data-en="Assistant to CEO · New Media Operations Manager · HR Manager">总裁助理 · 新媒体运营经理 · 人事经理</span><span class="pl"></span></button>
-        <div class="xb"><div><div class="in">
-          <div class="ctx" data-en="A well-known food-industry media and events company. Joined with no experience as a marketing assistant, then became assistant to the CEO while also serving as new media operations manager and later HR manager; <b>five raises and two promotions in two years</b>.">食品行业知名的媒体与会展公司。0 经验以市场专员入职，后任总裁助理，兼任新媒体运营经理和人事经理；<b>两年内加薪 5 次、晋升 2 次</b>。</div>
-          <div class="grp"><em data-en="NEW MEDIA">新媒体与增长</em><ul>
-            <li data-en="Launched the FoodTalks food-news site from zero after market and competitor research: <b>10× traffic in one month</b> with zero ad spend.">经过市场调研和竞品分析，从 0 到 1 推广 FoodTalks 食品资讯网，<b>0 投放一个月流量增长 10 倍</b>。</li>
-            <li data-en="Grew it into a leading industry media site through SEO, original content and an operations system: <b>3.8M monthly page views, 650K+ visitors</b>.">通过 SEO、原创内容和运营体系，把网站做成行业头部媒体：<b>月均 PV 380 万、UV 65 万+</b>。</li>
-          </ul></div>
-          <div class="grp"><em data-en="CONTENT">内容与社群</em><ul>
-            <li data-en="Planned 100+ exclusive rankings and trend reports, widely cited in the industry, with a data-based content scorecard.">策划发布 100+ 篇独家榜单和趋势内容，被行业广泛引用，并建立数据化的内容评估机制。</li>
-            <li data-en="Built two topic communities from zero with a referral SOP: <b>150+ WeChat groups, 30,000+ members</b>. A new WeChat account gained 2,000 followers in two weeks and later passed 70,000.">从 0 建立两大主题社群并制定裂变 SOP：<b>150+ 个微信群、3 万+ 人</b>；新开的公众号两周涨粉 2,000+，后来做到 7 万+。</li>
-            <li data-en="FBIF 2023 volunteer campaign: <b>3,854 sign-ups</b>, 2,000+ more than the year before; 437 admitted; 66,000+ reads. All project records.">统筹 FBIF 2023 志愿者招募：<b>3,854 人报名</b>，比往年多 2,000+，录取 437 人，推文阅读 6.6 万+，均创项目历史新高。</li>
-          </ul></div>
-          <div class="grp"><em data-en="MANAGEMENT">组织管理</em><ul>
-            <li data-en="Oversaw <b>5 departments and 25 direct reports</b>: HR, admin, media, marketing and project management.">分管人事、行政、媒体、市场、项目管理 <b>5 个部门，直接管理 25 人</b>。</li>
-            <li data-en="Proposed replacing some full-time roles with part-time ones and built a <b>200+ person part-time team</b>, cutting labor cost and solving urgent staffing.">提出用兼职岗替代部分全职岗，组建 <b>200+ 人的兼职团队</b>，降低人力成本，也解决了临时用人难题。</li>
-            <li data-en="Redesigned role splits, incentives and workflows for <b>3× operating efficiency</b>; hired 16 people while recruiting part-time, often beating full-time HR targets; closed 9 sales deals in 4 months as a first-time salesperson.">重建运营分工、奖惩与流程，<b>运营效率提升 3 倍</b>；兼职参与招聘发出 16 个 offer，业绩多次超过全职 HR；第一次做销售，4 个月成交 9 单。</li>
-          </ul></div>
-        </div></div></div>
-      </div>
-      <div class="xr">
-        <button><span class="yr">2016 – 2020</span><span class="co" data-en="Fujian Normal University">福建师范大学</span><span class="ro" data-en="B.Eng., Food Science and Engineering">食品科学与工程 · 本科</span><span class="pl"></span></button>
-        <div class="xb"><div><div class="in">
-          <div class="grp"><em data-en="AWARDS">奖项</em><ul>
-            <li data-en="<b>iGEM 2018 International Gold Medal</b> (343 teams worldwide). As deputy team leader I ran project management and meetings, built the team website and slides, and presented at the finals in Boston."><b>2018 iGEM 国际基因工程机器大赛国际金奖</b>（全球 343 支队伍）。作为 FJNU-China 副队长，负责项目管理、主持会议，独立完成网页与 PPT，赴美国波士顿完成决赛路演。</li>
-            <li data-en="Bronze, 4th China “Internet+” Innovation and Entrepreneurship Competition; Gold, Fujian Women Students' Innovation and Entrepreneurship Competition.">第四届中国“互联网+”创新创业大赛铜奖；福建女大学生创新创业大赛金奖。</li>
-          </ul></div>
-          <div class="grp"><em data-en="CAMPUS">校园</em><ul>
-            <li data-en="As class league secretary, raised sponsorship for a charity sale that took 300+ pre-orders in one day and earned 3,000+ yuan; the project was named a university top-100 project and featured in the campus newspaper.">担任团支书，拉赞助举办爱心义卖，一天收到 300+ 份预定、收入 3,000+ 元，获“校百佳”立项并被校报专题报道。</li>
-          </ul></div>
-        </div></div></div>
-      </div>
-    </div>
-    <div class="kit st" style="--d:4">
-      <h4 data-en="Toolbox">工具箱</h4>
-      <div class="grp"><em>AI</em><span>Claude</span><span>Codex</span><span>Cursor</span><span>ChatGPT</span><span>Gemini</span><span>DeepSeek</span><span data-en="Prompt &amp; context design">提示词与上下文设计</span><span data-en="Skill / workflow design">Skill 与工作流设计</span><span data-en="Output evaluation">输出核验与评测</span></div>
-      <div class="grp"><em data-en="BUILD">技术</em><span>HTML / CSS / JS</span><span>Python · pandas · openpyxl</span><span>Cloudflare Workers · KV · D1</span><span>Vercel</span><span data-en="WeChat mini programs">微信小程序</span></div>
-      <div class="grp"><em data-en="GROWTH">增长</em><span data-en="Segmentation">用户分层</span><span>GEO / SEO</span><span data-en="Community &amp; referral">社群与裂变</span><span data-en="Lead nurturing">线索培育</span><span data-en="Funnel analysis">漏斗复盘</span><span data-en="Events">展会与活动</span></div>
-      <div class="grp"><em data-en="DESIGN">设计</em><span data-en="Visual &amp; interaction">视觉与交互</span><span data-en="Data visualization">数据可视化</span><span>Photoshop</span><span>Premiere</span><span>InDesign</span></div>
-      <div class="grp"><em data-en="LANGUAGE">语言证书</em><span data-en="Chinese · native">中文 · 母语</span><span data-en="English · working proficiency, CET-6">英语 · 工作语言，CET-6</span><span data-en="Business English speaking certificate">商务英语口语证书</span><span data-en="NCRE Level 2, C">计算机二级 C 语言</span></div>
-    </div>
-  </div>
-
-  <!-- ═════ 04 联系 ═════ -->
-  <div data-panel="cont">
-    <div class="cx">
-      <div class="ph st"><span class="n">04</span><span data-en="Contact">联系</span></div>
-      <h2 class="st" style="--d:1">Let's build<br>something <span class="it">with AI.</span></h2>
-      <div class="cn2 st" style="--d:2" data-en="If your team is building AI products or AI-driven growth, I would be glad to hear from you.">如果你的团队在做 AI 产品或 AI 增长，欢迎联系我。</div>
-      <div class="look st" style="--d:3"><em data-en="Looking for">我在找</em><span data-en="AI Product Operations">AI 产品运营</span><span data-en="AI Growth">AI 应用增长</span><span data-en="AI Content Strategy">AI 内容策略</span><span data-en="Shanghai or remote">上海 / 远程</span></div>
-      <button class="copy st" style="--d:4" id="copy"><span>linjunru0210@gmail.com</span><em data-en="Copy">复制</em></button>
-      <div class="lk st" style="--d:5">
-        <a href="mailto:linjunru0210@gmail.com" data-en="Write an email ↗">发邮件 ↗</a>
-        <a href="https://github.com/JoniLIN0210" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://yuedudanganguan.com" target="_blank" rel="noopener" data-en="Reading Archive ↗">阅读档案馆 ↗</a>
-        <a href="https://jonilin0210.github.io/film-journal/" target="_blank" rel="noopener" data-en="Film Journal ↗">观影志 ↗</a>
-      </div>
-      <div class="fine st" style="--d:6"><span>© 2026 Joni Lin · Shanghai</span><span data-en="Designed and built by me, with Claude">本页由我设计，与 Claude 协作完成</span></div>
-    </div>
-  </div>
-</div>
-
-<script>
-(function(){
-  var root=document.documentElement,$=function(s,c){return(c||document).querySelector(s)},$$=function(s,c){return[].slice.call((c||document).querySelectorAll(s))};
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lang='zh';
-
-  /* 中 / EN */
-  var nodes=$$('[data-en]');nodes.forEach(function(n){n.dataset.zh=n.innerHTML});
-  function setLang(l){
-    lang=l;nodes.forEach(function(n){n.innerHTML=l==='en'?n.dataset.en:n.dataset.zh});
-    root.lang=l==='en'?'en':'zh-CN';$('#lang').textContent=l==='en'?'中文':'EN';
-    try{localStorage.setItem('lang',l)}catch(e){}
-    $('#capN').textContent=lang==='en'?stats[si].en:stats[si].zh;
-    $('#slot').textContent=roles[lang][ri%roles[lang].length];
-    if(cur==='why')fitDeck();
-    if(typeof shots!=='undefined')$('#galCap').textContent=shots[gi][l==='en'?1:0];
-  }
-  $('#lang').addEventListener('click',function(e){e.stopPropagation();setLang(lang==='en'?'zh':'en')});
-
-  /* 角色轮换 */
-  var roles={zh:['增长型市场人','AI 工作流搭建者','独立产品开发者','一直在学新东西的人'],en:['growth marketer','AI workflow builder','indie product builder','fast learner']},ri=0;
-  setInterval(function(){
-    if(document.hidden)return;
-    var s=$('#slot');ri++;
-    if(reduce){s.textContent=roles[lang][ri%roles[lang].length];return}
-    s.classList.add('out');
-    setTimeout(function(){s.textContent=roles[lang][ri%roles[lang].length];s.className='pre';void s.offsetWidth;s.className=''},450);
-  },2600);
-
-  /* 简介卡光斑 */
-  var intro=$('#intro');
-  intro.addEventListener('pointermove',function(e){var r=intro.getBoundingClientRect();intro.style.setProperty('--mx',(e.clientX-r.left)+'px');intro.style.setProperty('--my',(e.clientY-r.top)+'px')});
-
-  /* 计数 */
-  function fmt(v,dec){return dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US')}
-  function count(el,to,dec,suffix){
-    if(reduce){el.innerHTML=fmt(to,dec)+(suffix||'');return}
-    var t0=null,d=1100;
-    function step(t){t0=t0||t;var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,4);el.innerHTML=fmt(to*e,dec)+(suffix||'');if(p<1)requestAnimationFrame(step)}
-    requestAnimationFrame(step);
-  }
-
-  /* 数字卡 */
-  var stats=[
-    {n:118.6,dec:1,s:'<small>%</small>',zh:'销售线索同比增长：2024 年 2,153 个，上一年 985 个',en:'Growth in sales leads: 2,153 in 2024, up from 985'},
-    {n:187,s:'',zh:'篇 GEO 内容约 5 周发完，品牌词进入百度首页',en:'GEO posts in about five weeks; branded search reached page one'},
-    {n:19806,s:'',zh:'次浏览，来自我的独立产品的一篇小红书笔记',en:'views on one Xiaohongshu post about my own product'},
-    {n:380,s:'<small>万</small>',en_s:'<small>M</small>',en_n:3.8,zh:'FoodTalks 月均 PV，从 0 到 1 做起来的行业媒体',en:'monthly page views at FoodTalks, a media site I grew from zero'},
-    {n:96,s:'<small>㎡</small>',zh:'谈下的 FBIF 免费展位，Innova 中国区史上最大',en:'free FBIF booth I negotiated, the largest in Innova China history'}
-  ];
-  var si=0,timer=null,dots=$$('#dots i');
-  function showStat(i){
-    si=i;var s=stats[i],en=lang==='en';
-    $('#capN').textContent=en?s.en:s.zh;
-    if(en&&s.en_n)count($('#bigN'),s.en_n,1,s.en_s);else count($('#bigN'),s.n,s.dec,s.s);
-    dots.forEach(function(d,k){d.className=k<i?'done':''});
-    void dots[i].offsetWidth;dots[i].className='on';
-    clearTimeout(timer);timer=setTimeout(function(){showStat((si+1)%stats.length)},4000);
-  }
-  $('#stat').addEventListener('click',function(){showStat((si+1)%stats.length)});
-
-  /* 展开 / 收起 */
-  var sheet=$('#sheet'),scroller=$('#scroller'),store=$('#panels'),cur=null,curTile=null,busy=false;
-  function wide(){return innerWidth>900}
-  function target(){var m=wide()?10:0;return{top:m,left:m,width:innerWidth-2*m,height:innerHeight-2*m,r:wide()?28:0}}
-  function rectOf(el){var r=el.getBoundingClientRect();return{top:r.top,left:r.left,width:r.width,height:r.height,r:28}}
-  function css(o){return{top:o.top+'px',left:o.left+'px',width:o.width+'px',height:o.height+'px',borderRadius:o.r+'px'}}
-  function place(o){Object.assign(sheet.style,css(o))}
-  function open(key,tile,instant){
-    if(busy||cur)return;busy=true;cur=key;curTile=tile;
-    scroller.appendChild($('[data-panel="'+key+'"]',store));scroller.scrollTop=0;
-    sheet.style.background=tile.dataset.bg||getComputedStyle(tile).backgroundColor;
-    sheet.className='sheet open '+key;document.body.style.overflow='hidden';
-    var a=rectOf(tile),b=target();
-    enter(key);
-    if(instant||reduce){place(b);done()}else{
-      place(a);sheet.animate([css(a),css(b)],{duration:720,easing:'cubic-bezier(.7,0,.2,1)'}).onfinish=function(){place(b);done()};
-    }
-    function done(){sheet.classList.add('show');busy=false;if(key==='why')fitDeck();$('#close').focus({preventScroll:true})}
-    if(location.hash!=='#'+key)history.pushState({k:key},'','#'+key);
-  }
-  function close(fromPop){
-    if(busy||!cur)return;busy=true;sheet.classList.remove('show');
-    setTimeout(function(){
-      var a=rectOf(curTile),b=target();
-      if(reduce){fin();return}
-      sheet.animate([css(b),css(a)],{duration:620,easing:'cubic-bezier(.7,0,.2,1)'}).onfinish=fin;
-    },reduce?0:220);
-    function fin(){sheet.className='sheet';store.appendChild(scroller.firstElementChild);cur=null;busy=false;document.body.style.overflow='';curTile.focus({preventScroll:true})}
-    if(!fromPop&&location.hash)history.pushState({},'',location.pathname+location.search);
-  }
-  $$('.tile.go').forEach(function(t){t.tabIndex=0;
-    t.addEventListener('click',function(){open(t.dataset.open,t)});
-    t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(t.dataset.open,t)}})});
-  $('#close').addEventListener('click',function(){close()});
-  addEventListener('popstate',function(){var k=location.hash.slice(1);if(cur&&!k)close(true);else if(!cur&&k){var t=$('[data-open="'+k+'"]');t&&open(k,t)}});
-  addEventListener('resize',function(){if(cur&&!busy){place(target());if(cur==='why')fitDeck()}});
-  addEventListener('keydown',function(e){
-    if(lb.classList.contains('on')){if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')showShot(gi+1);if(e.key==='ArrowLeft')showShot(gi-1);return}
-    if(!cur)return;
-    if(e.key==='Escape')close();
-    if(cur==='work'&&ti===0&&e.key==='ArrowRight')showShot(gi+1);
-    if(cur==='work'&&ti===0&&e.key==='ArrowLeft')showShot(gi-1);
-    if(cur==='why'&&e.key==='ArrowRight')go(1);
-    if(cur==='why'&&e.key==='ArrowLeft')go(-1);
-  });
-  function enter(key){if(key==='why')go(0,true);if(key==='work')showTab(ti,true)}
-
-  /* 01 卡片堆 */
-  var cards=$$('#deck .card'),wi=0,bars=$$('#bars i'),N=cards.length;
-  function fitDeck(){var h=0;cards.forEach(function(c){h=Math.max(h,c.offsetHeight)});$('#deck').style.height=h+'px'}
-  function go(d,reset,to){
-    var prev=wi;wi=reset?0:(to!=null?to:(wi+d+N)%N);
-    cards.forEach(function(c,k){var p=(k-wi+N)%N;if(!reset&&d>0&&k===prev)p=-1;c.dataset.pos=p});
-    if(!reset&&d>0)setTimeout(function(){var c=cards[prev];if(c.dataset.pos==='-1'){c.style.transition='none';c.dataset.pos=N-1;void c.offsetWidth;c.style.transition=''}},650);
-    bars.forEach(function(b,k){b.classList.toggle('on',k<=wi)});
-    $('#wyN').textContent='0'+(wi+1);
-  }
-  go(0,true);
-  $('#deck').addEventListener('click',function(){go(1)});
-  $('#next').addEventListener('click',function(){go(1)});
-  $('#prev').addEventListener('click',function(){go(-1)});
-  bars.forEach(function(b,k){b.addEventListener('click',function(){go(k>wi?1:-1,false,k)})});
-
-  /* 02 作品 */
-  var tabs=$$('#tabs button'),wps=$$('.wp'),ti=0;
-  function showTab(i,force){
-    if(i===ti&&!force)return;ti=i;
-    tabs.forEach(function(t,k){t.classList.toggle('on',k===i)});
-    wps.forEach(function(w,k){w.classList.toggle('on',k===i)});
-    $$('[data-count]',wps[i]).forEach(function(n){count(n,+n.dataset.count,0)});
-    if(i===2)runGrid();
-  }
-  tabs.forEach(function(t,k){t.addEventListener('click',function(){showTab(k)})});
-
-  /* 阅读档案馆画廊 */
-  var shots=[
-    ['书架墙：每本书按书封颜色排成书脊，整面书架一眼看完（示例数据）','Bookshelf wall: every book becomes a spine in its cover colour (sample data)'],
-    ['阅读统计：书架条目、读完数量、阅读时长和笔记数','Reading stats: books, finished, time read and notes'],
-    ['藏书构成与“我的书堆”：按类型和阅读进度整理','Collection by genre, and book piles by reading status'],
-    ['2026 年度阅读报告封面','Cover of the 2026 annual reading report'],
-    ['年度数字与“一年 365 格”阅读日历','Year in numbers and a 365-day reading calendar'],
-    ['这一年读过的作者，读得越多字越大','Authors of the year, sized by time spent'],
-    ['读得最久的书与年度之书','Books I spent longest on, and book of the year'],
-    ['书页里的世界：书来自哪些国家、哪些年代','Where and when the books come from'],
-    ['阅读人格：根据阅读习惯生成的四字母类型','Reading persona: a four-letter type from reading habits'],
-    ['精神上最接近的作家，附六维雷达图','The writer closest in spirit, with a six-axis radar'],
-    ['从第一本到最后一本：按月份排开的书封','First to last: every finished book by month'],
-    ['一键生成可分享的长图','One-tap long image for sharing']
-  ];
-  var gi=0,galImg=$('#galImg'),th=$('#galTh'),lb=document.createElement('div');
-  lb.className='lb';lb.innerHTML='<button class="gal-nav prev" aria-label="Previous">←</button><img alt=""><button class="gal-nav next" aria-label="Next">→</button><div class="lb-cap"></div>';
-  document.body.appendChild(lb);
-  function pad(n){return(n<10?'0':'')+n}
-  shots.forEach(function(s,k){var b=document.createElement('button');b.innerHTML='<img src="assets/ra/'+pad(k+1)+'-t.webp" alt="" loading="lazy">';b.addEventListener('click',function(){showShot(k)});th.appendChild(b)});
-  function showShot(k){
-    gi=(k+shots.length)%shots.length;var src='assets/ra/'+pad(gi+1)+'.webp';
-    galImg.classList.add('fade');
-    var im=new Image();im.onload=function(){galImg.src=src;galImg.classList.remove('fade')};im.src=src;
-    $('#galN').textContent=pad(gi+1)+' / '+shots.length;
-    $('#galCap').textContent=shots[gi][lang==='en'?1:0];
-    $$('button',th).forEach(function(b,i){b.classList.toggle('on',i===gi)});
-    var cur=$$('button',th)[gi];if(cur)th.scrollTo({left:cur.offsetLeft-th.clientWidth/2+56,behavior:'smooth'});
-    if(lb.classList.contains('on')){$('img',lb).src=src;$('.lb-cap',lb).textContent=$('#galCap').textContent}
-  }
-  $('#galPrev').addEventListener('click',function(e){e.stopPropagation();showShot(gi-1)});
-  $('#galNext').addEventListener('click',function(e){e.stopPropagation();showShot(gi+1)});
-  $('#galMain').addEventListener('click',function(){lb.classList.add('on');$('img',lb).src='assets/ra/'+pad(gi+1)+'.webp';$('.lb-cap',lb).textContent=$('#galCap').textContent});
-  $('.prev',lb).addEventListener('click',function(e){e.stopPropagation();showShot(gi-1)});
-  $('.next',lb).addEventListener('click',function(e){e.stopPropagation();showShot(gi+1)});
-  lb.addEventListener('click',function(){lb.classList.remove('on')});
-  showShot(0);
-  $$('#rules .rule').forEach(function(r){$('button',r).addEventListener('click',function(){var on=r.classList.contains('on');$$('#rules .rule').forEach(function(x){x.classList.remove('on')});if(!on)r.classList.add('on')})});
-  var g=$('#g75');for(var i=0;i<35;i++)g.appendChild(document.createElement('i'));
-  var gt=[];
-  function runGrid(){
-    gt.forEach(clearTimeout);gt=[];var ds=$$('i',g);ds.forEach(function(d){d.classList.remove('on')});
-    ds.forEach(function(d,k){gt.push(setTimeout(function(){d.classList.add('on')},300+((k%7)*5+Math.floor(k/7))*45))});
-  }
-  $('#again').addEventListener('click',runGrid);
-
-  /* 03 经历 */
-  $$('#xp .xr').forEach(function(r){$('button',r).addEventListener('click',function(){r.classList.toggle('on')})});
-
-  /* 04 复制邮箱 */
-  $('#copy').addEventListener('click',function(){
-    var b=this,em=$('em',b),mail='linjunru0210@gmail.com';
-    function ok(){em.textContent=lang==='en'?'Copied ✓':'已复制 ✓';b.classList.add('ok');setTimeout(function(){em.textContent=lang==='en'?'Copy':'复制';b.classList.remove('ok')},1800)}
-    if(navigator.clipboard)navigator.clipboard.writeText(mail).then(ok,function(){location.href='mailto:'+mail});else location.href='mailto:'+mail;
-  });
-
-  /* 启动 */
-  var q=/[?&]lang=(en|zh)/.exec(location.search),saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-  if(q)setLang(q[1]);else if(saved==='en')setLang('en');
-  requestAnimationFrame(function(){root.classList.add('ready');showStat(0)});
-  var k0=location.hash.slice(1),t0=k0&&$('[data-open="'+k0+'"]');
-  if(t0)setTimeout(function(){open(k0,t0,true)},60);
-})();
-</script>
+<script src="main.js?v=20261225"></script>
 </body>
 </html>
